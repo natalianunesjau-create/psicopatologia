@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é a hipótese? — Revisão de Psicopatologia I</title>
+<style>
+:root{--bg:#f5f3ee;--card:#ffffff;--tx:#1e2227;--mut:#5a616c;--line:#e1ddd4;--pri:#2c5a85;--pri-tx:#ffffff;--soft:#eef3f8;
+--ok:#1d7349;--okbg:#e5f3ea;--mid:#835400;--midbg:#fcf0d9;--bad:#a3302b;--badbg:#fae8e5;--focus:#e39b00}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2127;--tx:#e9e6e0;--mut:#a5abb4;--line:#353a44;--pri:#86b5e3;--pri-tx:#0e1924;--soft:#232a33;
+--ok:#73d1a0;--okbg:#17302a;--mid:#f1c46e;--midbg:#382c16;--bad:#f28d83;--badbg:#3a1e1c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+header.top h1{font-size:1.15rem;margin:0;letter-spacing:.2px}
+header.top button{min-height:40px;padding:6px 12px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card+.card{margin-top:14px}
+h2{font-size:1.35rem;line-height:1.3;margin:0 0 8px}
+h3{font-size:1.02rem;margin:18px 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--mut)}
+.small{font-size:.88rem}
+button,.btn{font:inherit;font-size:1rem;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;text-align:center}
+button:hover{border-color:var(--pri)}
+button.pri{background:var(--pri);color:var(--pri-tx);border-color:var(--pri);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label.chk:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>button{flex:1 1 180px}
+.menu button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%}
+.menu button span.sub{font-size:.85rem;color:var(--mut);font-weight:400}
+.menu button.pri span.sub{color:var(--pri-tx);opacity:.85}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;color:var(--mut);margin-bottom:10px}
+.tag{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.caso{font-size:1.05rem;margin:6px 0 14px}
+.alvo{background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.alvo b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+form.resp{display:flex;gap:8px;flex-wrap:wrap}
+form.resp input{flex:1 1 240px;min-height:50px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx)}
+form.resp button{flex:0 0 auto}
+.aviso{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--midbg);color:var(--mid)}
+.pistas{margin:12px 0 0;padding:0;list-style:none}
+.pistas li{border-left:4px solid var(--pri);padding:6px 10px;margin-bottom:8px;background:var(--soft);border-radius:0 8px 8px 0}
+.alts{display:grid;gap:8px;margin-top:12px}
+.alts button{text-align:left;justify-content:flex-start}
+.alts button .n{display:inline-block;min-width:1.6em;font-weight:700;color:var(--mut)}
+.alts button.certa{border:2px solid var(--ok);background:var(--okbg)}
+.alts button.escolhida{border:2px solid var(--bad)}
+.tools{margin-top:12px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 14px 4px;border:2px solid var(--line)}
+.fb.s{border-color:var(--ok);background:var(--okbg)}
+.fb.a{border-color:var(--mid);background:var(--midbg)}
+.fb.e{border-color:var(--bad);background:var(--badbg)}
+.status{font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.fb.s .status{color:var(--ok)}.fb.a .status{color:var(--mid)}.fb.e .status{color:var(--bad)}
+.fb dl{margin:0}
+.fb dt{font-weight:700;margin-top:10px;font-size:.92rem}
+.fb dd{margin:2px 0 8px}
+.next{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700}
+.tablewrap{overflow-x:auto}
+label.chk{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:52px}
+label.chk input{width:22px;height:22px;flex:0 0 auto}
+label.chk .cnt{margin-left:auto;color:var(--mut);font-size:.85rem}
+.banner{background:var(--midbg);color:var(--mid);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.92rem}
+textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay .card{max-width:480px;width:100%}
+.kbd{font-size:.8rem;color:var(--mut);margin-top:14px}
+.kbd kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-family:inherit}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sum div{border-radius:10px;padding:10px;text-align:center}
+.sum b{display:block;font-size:1.6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:480px){body{font-size:17px}.card{padding:16px 14px}.kbd{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Qual é a hipótese?</h1>
+    <button type="button" id="btnInicio" aria-label="Voltar ao início">Início</button>
+  </header>
+  <div id="banner" role="status"></div>
+  <main id="app" tabindex="-1"></main>
+</div>
+<div id="modal"></div>
+<script>
+"use strict";
+/* ============================================================
+   CONCEITOS (nomes e sinônimos aceitos)
+   ============================================================ */
+const C = {
+  tea:["Transtorno do espectro autista (TEA)",["tea","autismo","autista","espectro autista","transtorno do espectro autista","transtorno do espectro do autismo"]],
+  tcsp:["Transtorno da comunicação social (pragmática)",["comunicacao social pragmatica","transtorno da comunicacao social pragmatica","transtorno da comunicacao social","comunicacao social","tcsp","tcs","pragmatica","transtorno pragmatico"]],
+  linguagem:["Transtorno da linguagem",["transtorno da linguagem","transtorno de linguagem","linguagem","disturbio de linguagem"]],
+  tdah:["TDAH",["tdah","dda","deficit de atencao","deficit de atencao hiperatividade","transtorno de deficit de atencao e hiperatividade","transtorno do deficit de atencao com hiperatividade","hiperatividade"]],
+  di:["Deficiência intelectual",["deficiencia intelectual","di","deficit intelectual","transtorno do desenvolvimento intelectual","deficiencia mental"]],
+  aprend:["Transtorno específico da aprendizagem",["transtorno especifico da aprendizagem","especifico da aprendizagem","transtorno de aprendizagem","transtorno da aprendizagem","aprendizagem"]],
+  tourette:["Transtorno de Tourette",["tourette","sindrome de tourette","transtorno de tourette"]],
+  tiquePers:["Transtorno de tique motor ou vocal persistente",["tique persistente","tique motor persistente","tique vocal persistente","tique cronico","tique motor cronico","tique vocal cronico","tique motor ou vocal persistente"]],
+  tiqueProv:["Transtorno de tique provisório",["tique provisorio","tique transitorio","transtorno de tique provisorio"]],
+  estereotipia:["Estereotipia (movimento estereotipado)",["estereotipia","estereotipias","movimento estereotipado","movimentos estereotipados","estereotipia motora","transtorno do movimento estereotipado"]],
+  tique:["Tique",["tique","tiques","tique motor","tiques motores","tique simples"]],
+  compulsao:["Compulsão",["compulsao","compulsoes","compulsao mental","ritual","ritual mental","ato mental"]],
+  obsessao:["Obsessão",["obsessao","obsessoes","pensamento obsessivo","pensamento intrusivo","intrusao"]],
+  delirio:["Delírio",["delirio","delirios","ideia delirante","crenca delirante"]],
+  maneirismo:["Maneirismo",["maneirismo","maneirismos"]],
+  breve:["Transtorno psicótico breve",["psicotico breve","transtorno psicotico breve","psicose breve","surto psicotico breve"]],
+  esquizofreniforme:["Transtorno esquizofreniforme",["esquizofreniforme","transtorno esquizofreniforme"]],
+  esquizofrenia:["Esquizofrenia",["esquizofrenia"]],
+  delirante:["Transtorno delirante",["transtorno delirante","delirante","paranoia"]],
+  esqzBip:["Transtorno esquizoafetivo, tipo bipolar",["esquizoafetivo bipolar","esquizoafetivo tipo bipolar","esquizoafetivo do tipo bipolar","esquizoafetivo subtipo bipolar"]],
+  esqzDep:["Transtorno esquizoafetivo, tipo depressivo",["esquizoafetivo depressivo","esquizoafetivo tipo depressivo","esquizoafetivo do tipo depressivo","esquizoafetivo subtipo depressivo"]],
+  tdmPsic:["Transtorno depressivo maior com características psicóticas",["transtorno depressivo maior com caracteristicas psicoticas","tdm com caracteristicas psicoticas","tdm com sintomas psicoticos","tdm com psicose","tdm psicotico","depressao psicotica","depressao com psicose","depressao com sintomas psicoticos","depressao maior com caracteristicas psicoticas","depressao maior com sintomas psicoticos","depressao maior psicotica","depressao delirante","depressivo com caracteristicas psicoticas"]],
+  bip1Psic:["Transtorno bipolar I com características psicóticas",["bipolar i com caracteristicas psicoticas","bipolar i com sintomas psicoticos","bipolar i com psicose","bipolar com psicose","bipolar com caracteristicas psicoticas","mania psicotica","mania com sintomas psicoticos","mania com caracteristicas psicoticas"]],
+  edm:["Episódio depressivo maior",["episodio depressivo maior","depressivo maior","edm","depressao maior","episodio de depressao maior"]],
+  tdm:["Transtorno depressivo maior",["transtorno depressivo maior","depressivo maior","tdm","depressao maior","depressao unipolar","depressao"]],
+  distimia:["Transtorno depressivo persistente (distimia)",["distimia","transtorno depressivo persistente","depressivo persistente","depressao persistente","tdp","depressao cronica","distimico"]],
+  tdpm:["Transtorno disfórico pré-menstrual",["disforico pre menstrual","disforico premenstrual","transtorno disforico pre menstrual","tdpm","disforia pre menstrual"]],
+  depInduz:["Transtorno depressivo induzido por substância/medicamento",["induzido por medicamento","induzido por substancia","induzida por medicamento","induzida por substancia","induzida por corticoide","induzido por corticoide","depressao induzida","depressao induzida por medicamento","depressao induzida por corticoide","depressivo induzido por medicamento","depressivo induzido por substancia","depressao medicamentosa","efeito do medicamento","efeito do corticoide"]],
+  depMedica:["Transtorno depressivo devido a outra condição médica",["devido a outra condicao medica","devido a condicao medica","depressao devida a condicao medica","depressao devido a asma","condicao medica","depressivo devido a condicao medica"]],
+  mania:["Episódio maníaco",["mania","episodio maniaco","maniaco","episodio de mania"]],
+  hipomania:["Episódio hipomaníaco",["hipomania","episodio hipomaniaco","hipomaniaco","episodio de hipomania"]],
+  bip1:["Transtorno bipolar I",["bipolar i","transtorno bipolar i","tb i","tab i","thb i","afetivo bipolar i"]],
+  bip2:["Transtorno bipolar II",["bipolar ii","transtorno bipolar ii","tb ii","tab ii","thb ii","afetivo bipolar ii"]],
+  ciclotimia:["Transtorno ciclotímico (ciclotimia)",["ciclotimia","ciclotimico","transtorno ciclotimico"]],
+  tag:["Transtorno de ansiedade generalizada (TAG)",["tag","ansiedade generalizada","transtorno de ansiedade generalizada"]],
+  panico:["Transtorno de pânico",["transtorno de panico","panico","sindrome do panico","tp"]],
+  ataque:["Ataque de pânico (apenas o evento)",["ataque de panico","ataques de panico","crise de panico","crises de panico"]],
+  agorafobia:["Agorafobia",["agorafobia","agorafobico"]],
+  fobiaEsp:["Fobia específica",["fobia especifica","fobia","cinofobia","fobia de cachorro","fobia de caes","fobia de cao"]],
+  ansSocial:["Transtorno de ansiedade social",["ansiedade social","fobia social","transtorno de ansiedade social","tas"]],
+  separacao:["Transtorno de ansiedade de separação",["ansiedade de separacao","transtorno de ansiedade de separacao","separacao"]],
+  mutismoSel:["Mutismo seletivo",["mutismo seletivo","mutismo eletivo"]],
+  toc:["Transtorno obsessivo-compulsivo (TOC)",["toc","transtorno obsessivo compulsivo","obsessivo compulsivo"]],
+  tocInsight:["TOC com insight ausente/crenças delirantes",["toc com insight ausente","toc insight ausente","insight ausente","toc sem insight","toc com crencas delirantes","crencas delirantes","toc com insight ausente crencas delirantes","especificador de insight","insight ausente crencas delirantes"]],
+  dismorfico:["Transtorno dismórfico corporal",["dismorfico corporal","transtorno dismorfico corporal","dismorfia","dismorfia corporal","dismorfico"]],
+  acumulacao:["Transtorno de acumulação",["acumulacao","transtorno de acumulacao","acumulador","acumulacao compulsiva","acumulacao patologica","disposofobia"]],
+  trico:["Tricotilomania",["tricotilomania","transtorno de arrancar o cabelo","arrancar cabelo"]],
+  escoriacao:["Transtorno de escoriação",["escoriacao","transtorno de escoriacao","dermatotilexomania","skin picking","beliscar a pele"]],
+  catatonia:["Catatonia (síndrome catatônica)",["catatonia","sindrome catatonica","catatonico","catatonica","estado catatonico"]],
+  lentif:["Lentificação psicomotora depressiva",["lentificacao","lentificacao psicomotora","lentificacao depressiva","retardo psicomotor","retardo psicomotor depressivo","lentidao psicomotora"]],
+  posturacao:["Posturação",["posturacao","postura"]],
+  catalepsia:["Catalepsia",["catalepsia"]],
+  flexCerea:["Flexibilidade cérea",["flexibilidade cerea","cerea","flexibilidade de cera"]],
+  negativismo:["Negativismo",["negativismo"]],
+  ecolalia:["Ecolalia",["ecolalia"]],
+  ecopraxia:["Ecopraxia",["ecopraxia","ecocinesia"]],
+  mutismo:["Mutismo",["mutismo"]],
+  estupor:["Estupor",["estupor"]]
+};
+
+/* Pedidos de especificação reutilizáveis */
+const ESP_BIPOLAR=[["bipolar","transtorno bipolar","tab","tb","thb","afetivo bipolar","tah"],"Especifique o tipo: bipolar I ou bipolar II?"];
+const ESP_EPISODIO=[["mania","episodio maniaco","hipomania","episodio hipomaniaco","depressao","episodio depressivo"],"Isso descreve um episódio. A pergunta pede o transtorno ao longo da vida."];
+const ESP_TRANST_NO_EPIS=[["bipolar","transtorno bipolar","bipolar i","bipolar ii","tab","tb","thb"],"A pergunta pede o episódio atual, não o transtorno ao longo da vida."];
+const ESP_PSICOSE=[["psicose","surto","surto psicotico","transtorno psicotico","quadro psicotico"],"Qual transtorno psicótico? Considere a duração total e o funcionamento."];
+const ESP_SINDROME_CAT=[["catatonia","sindrome catatonica","catatonico"],"Catatonia é a síndrome. Qual sinal específico é esse?"];
+const ESP_COMORB=[["comorbidade","comorbidades","dois transtornos"],"Comorbidade entre quais transtornos? Escreva os dois."];
+
+const TEMAS={neuro:"Neurodesenvolvimento",psicose:"Esquizofrenia e outros transtornos psicóticos",depressivos:"Transtornos depressivos",bipolares:"Transtornos bipolares",ansiosos:"Transtornos ansiosos",toc:"TOC e relacionados",catatonia:"Catatonia",comorbidade:"Comorbidade e raciocínio longitudinal"};
+const TIPOS={direta:"Características diretas",vinheta:"Vinheta clínica",diferencial:"Diferencial"};
+const ALVOS={transtorno:"Transtorno",episodio:"Episódio",sindrome:"Síndrome",sinal:"Sinal ou fenômeno",comorbidade:"Comorbidade ou um único transtorno",info:"Informação que falta"};
+
+/* ============================================================
+   BANCO DE QUESTÕES (IDs estáveis)
+   ============================================================ */
+const BANCO=[
+/* ---------- NEURODESENVOLVIMENTO ---------- */
+{id:"neuro-01",tema:"neuro",tipo:"direta",alvo:"transtorno",
+texto:"Desde a primeira infância: pouca reciprocidade nas conversas, uso reduzido de gestos e de contato visual e dificuldade para fazer e manter amizades. Ao mesmo tempo, há insistência rígida em rotinas e um interesse muito intenso e restrito por um único tema. Há prejuízo na escola e na vida social.",
+pergunta:"Qual transtorno do neurodesenvolvimento esses dados sugerem?",
+resp:"tea",alts:["tcsp","ansSocial","di"],
+pistas:["Conte os blocos de critérios: além das dificuldades sociais, existe outro tipo de alteração descrito?","O diagnóstico exige os três domínios sociais e pelo menos dois dos quatro tipos de padrões restritos ou repetitivos."],
+decisivo:"Os dois blocos estão presentes desde o desenvolvimento: déficits nos três domínios sociais (reciprocidade, comunicação não verbal e relações) e dois tipos de padrões restritos (rotinas rígidas e interesse restrito).",
+diferencial:"O transtorno da comunicação social pragmática também envolve dificuldade social, mas só é considerado quando não há padrões restritos ou repetitivos, atuais ou na história.",
+confirmar:"Prejuízo funcional e, se houver deficiência intelectual, que a comunicação social esteja abaixo do esperado para o nível geral de desenvolvimento."},
+
+{id:"neuro-02",tema:"neuro",tipo:"diferencial",alvo:"transtorno",
+texto:"Lucas, 9 anos. As professoras contam que ele fala com a diretora no mesmo tom que usa com os colegas, interrompe as conversas, não entende ironias nem piadas e tem dificuldade de contar uma história em ordem. Isso acontece desde a pré-escola. Os pais negam rotinas rígidas, interesses restritos, movimentos repetitivos ou reações sensoriais incomuns, hoje ou no passado. Vocabulário e gramática são adequados para a idade.",
+pergunta:"Qual é a hipótese principal?",
+resp:"tcsp",alts:["tea","linguagem","tdah"],
+pistas:["Compare com os dois blocos de critérios do TEA. Os dois aparecem nesta história?","Vocabulário e gramática estão preservados. A dificuldade está no uso social da comunicação: adequar a fala ao interlocutor e entender o implícito."],
+quadro:"Dificuldade para adaptar a fala ao interlocutor, seguir regras de conversa, entender ironias e organizar uma narrativa, com vocabulário e gramática adequados.",
+historia:"Dificuldades desde a pré-escola, sem padrões restritos ou repetitivos em nenhum momento.",
+decisivo:"Ausência de padrões restritos ou repetitivos, atuais e passados.",
+diferencial:"O TEA exigiria, além das dificuldades sociais, pelo menos dois tipos de padrões restritos ou repetitivos. O transtorno da linguagem envolveria compreender ou produzir linguagem (vocabulário, gramática), que aqui estão preservados.",
+confirmar:"Prejuízo na participação social ou escolar e observação em mais de um contexto."},
+
+{id:"neuro-03",tema:"neuro",tipo:"vinheta",alvo:"transtorno",
+texto:"Renata, 24 anos, procura avaliação porque perde prazos no estágio, esquece compromissos e começa várias tarefas sem terminar. Já foi advertida duas vezes. Os pais guardaram boletins da infância com observações como “distraída”, “perde o material” e “não espera a vez”, e contam que em casa era igual. Ela nega períodos de tristeza, perda de prazer ou mudança de sono.",
+pergunta:"Qual transtorno explica melhor o quadro?",
+resp:"tdah",alts:["tdm","tag","aprend"],
+pistas:["Compare com a linha de base: a desatenção é antiga ou começou recentemente?","Os boletins mostram sintomas antes dos 12 anos, em casa e na escola, sem relação com episódio de humor."],
+quadro:"Desatenção e desorganização com prejuízo no estágio.",
+historia:"Desatenção e impulsividade desde a infância, em casa e na escola, sem episódio de humor associado.",
+decisivo:"Os sintomas começaram antes dos 12 anos, em dois contextos, e seguem até hoje. Não surgiram junto com uma mudança de humor.",
+diferencial:"Na depressão, a desatenção começa junto com o episódio, com humor deprimido ou anedonia e alteração de sono. Aqui ela é de longa data e não há episódio de humor.",
+confirmar:"A contagem atual: a partir dos 17 anos, 5 sintomas no domínio aplicável por pelo menos 6 meses. Definir a apresentação e excluir ansiedade, substâncias e outras condições."},
+
+{id:"neuro-04",tema:"neuro",tipo:"direta",alvo:"transtorno",
+texto:"Tiques motores múltiplos (piscar, encolher os ombros, torcer o nariz) e pelo menos um tique vocal (pigarrear), que não precisam ocorrer ao mesmo tempo. Começaram aos 7 anos, e já se passou mais de um ano desde o primeiro tique.",
+pergunta:"Qual transtorno de tique é esse?",
+resp:"tourette",alts:["tiquePers","tiqueProv","estereotipia"],
+esp:[[["tique","tiques","transtorno de tique"],"Qual transtorno de tique? Considere os tipos de tique e a duração."]],
+pistas:["Conte os tipos de tique (motor, vocal) e a duração do curso.","Há tiques motores e vocais, com curso acima de um ano e início antes dos 18 anos."],
+decisivo:"Múltiplos tiques motores e ao menos um vocal, com mais de um ano desde o primeiro tique e início antes dos 18 anos.",
+diferencial:"No transtorno de tique persistente, os tiques são de um só tipo, motor ou vocal. No provisório, o curso é menor que um ano.",
+confirmar:"Que os tiques não se devem a substâncias ou a outra condição médica."},
+
+{id:"neuro-05",tema:"neuro",tipo:"diferencial",alvo:"sinal",
+texto:"Caio, 6 anos, balança o tronco e agita as mãos diante do rosto de forma rítmica, sempre no mesmo padrão, várias vezes por dia, principalmente quando está animado. Ele não relata nenhuma sensação de urgência antes do movimento, e o movimento não serve para evitar algo temido. O padrão existe desde os 2 anos.",
+pergunta:"Como se classifica esse movimento?",
+resp:"estereotipia",alts:["tique","compulsao","maneirismo"],
+esp:[[["tea","autismo","espectro autista"],"Pode ser uma hipótese a investigar, mas a pergunta pede o nome do fenômeno motor."]],
+pistas:["Pergunte como é o movimento e para que ele serve: breve e súbito, rítmico e padronizado, ou feito para aliviar um medo?","Movimento rítmico e padronizado, sem urgência antes e sem função de neutralizar algo."],
+decisivo:"O movimento é rítmico e padronizado, sem sensação de urgência antes e sem função de prevenir algo temido.",
+diferencial:"O tique é súbito, breve e geralmente não rítmico, às vezes precedido de urgência corporal. A compulsão serve para aliviar desconforto ou prevenir algo temido.",
+confirmar:"Se há prejuízo ou autolesão e se o padrão faz parte de um quadro mais amplo, como TEA ou deficiência intelectual. Isso exige investigar comunicação social e outros padrões restritos."},
+
+{id:"neuro-06",tema:"neuro",tipo:"diferencial",alvo:"transtorno",
+texto:"Duas crianças de 10 anos têm notas baixas. A criança A lê muito abaixo do esperado para a idade, devagar e com trocas, apesar de 8 meses de reforço dirigido à leitura. Raciocínio oral, matemática e autonomia no dia a dia são adequados. A criança B tem dificuldade ampla de raciocínio e resolução de problemas e precisa de muito mais ajuda que os colegas para lidar com dinheiro, se cuidar e se locomover.",
+pergunta:"Qual é a hipótese para a criança A?",
+resp:"aprend",aceitas:["dislexia","transtorno especifico da aprendizagem com prejuizo na leitura","aprendizagem com prejuizo na leitura","transtorno da leitura","transtorno de leitura"],alts:["di","tdah","linguagem"],
+pistas:["Compare a extensão da dificuldade: ampla ou concentrada em uma habilidade acadêmica?","Na criança A, raciocínio e autonomia estão preservados, e a leitura não melhorou apesar de intervenção dirigida por mais de 6 meses."],
+decisivo:"Dificuldade restrita à leitura, persistente por mais de 6 meses apesar de reforço dirigido, com raciocínio e autonomia adequados.",
+diferencial:"A deficiência intelectual envolveria raciocínio e funcionamento adaptativo de modo amplo, como na criança B.",
+confirmar:"Oportunidades de ensino, visão e audição, e avaliação do funcionamento intelectual."},
+
+/* ---------- PSICÓTICOS ---------- */
+{id:"psic-01",tema:"psicose",tipo:"vinheta",alvo:"transtorno",
+texto:"Marcos, 22 anos, trabalhava e estudava normalmente. De repente, passou a afirmar que os vizinhos instalaram câmeras para controlá-lo e a ouvir vozes comentando o que ele faz. Os sintomas cederam por completo em cerca de 20 dias, e ele voltou ao trabalho e à faculdade como antes. A investigação de substâncias e os exames clínicos foram negativos, e não houve alteração de humor relevante.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"breve",alts:["esquizofreniforme","esquizofrenia","delirante"],esp:[ESP_PSICOSE],
+pistas:["Some a duração total dos sintomas e veja como ficou o funcionamento depois.","Durou entre 1 dia e menos de 1 mês, com retorno completo ao funcionamento anterior."],
+quadro:"Delírio persecutório e alucinações auditivas, já resolvidos.",
+historia:"Funcionamento normal antes, início súbito e remissão completa em cerca de 20 dias, sem substâncias ou alteração de humor.",
+decisivo:"Duração total inferior a 1 mês, com retorno completo ao funcionamento prévio.",
+diferencial:"O esquizofreniforme exigiria pelo menos 1 mês de sintomas. Com menos de 1 mês e remissão completa, encaixa menos.",
+confirmar:"Manter a exclusão de substâncias, condições médicas e episódio de humor com psicose, e registrar se houve estressor marcante."},
+
+{id:"psic-02",tema:"psicose",tipo:"diferencial",alvo:"transtorno",
+texto:"Júlia, 20 anos, funcionava bem até 4 meses atrás, sem fase prodrômica. Desde então tem delírio persecutório, ouve vozes e fala saltando entre assuntos sem ligação. Melhorou parcialmente com o tratamento, mas os sintomas continuam. Não houve episódio de humor, e substâncias e condições médicas foram descartadas.",
+pergunta:"Considerando a duração até agora, qual é a hipótese?",
+resp:"esquizofreniforme",alts:["breve","esquizofrenia","delirante"],esp:[ESP_PSICOSE],
+pistas:["Conte o tempo total desde o primeiro sinal, incluindo pródromo, se houver.","Mais de 1 mês e menos de 6 meses, com o mesmo núcleo sintomático da esquizofrenia."],
+quadro:"Delírios, alucinações e discurso desorganizado: três domínios psicóticos.",
+historia:"Sem pródromo; início há 4 meses; melhora parcial.",
+decisivo:"Duração total entre 1 e 6 meses, com o núcleo sintomático da esquizofrenia.",
+diferencial:"A esquizofrenia exige pelo menos 6 meses de sinais contínuos, contando pródromo e fase residual. Com 4 meses e sem pródromo, ainda não fecha.",
+confirmar:"A evolução: se os sinais completarem 6 meses, reavaliar esquizofrenia. Enquanto não houver recuperação, o diagnóstico é provisório."},
+
+{id:"psic-03",tema:"psicose",tipo:"vinheta",alvo:"transtorno",
+texto:"Paulo, 27 anos. Há 8 meses começou a se isolar, deixou de cuidar da higiene e passou a falar cada vez menos. Há 6 semanas ouve vozes que o insultam e acredita que a família põe veneno na comida dele. Foi demitido e não retomou as atividades. Não houve episódios de humor, e substâncias e condições médicas foram descartadas.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"esquizofrenia",alts:["esquizofreniforme","breve","delirante"],esp:[ESP_PSICOSE],
+pistas:["O isolamento e a perda de autocuidado antes das vozes também contam na duração.","Pródromo de 8 meses mais fase ativa de 6 semanas: some os períodos."],
+quadro:"Alucinações auditivas, delírio persecutório e sintomas negativos (alogia e avolição), com prejuízo funcional importante.",
+historia:"Pródromo de cerca de 8 meses antes da fase ativa, que dura 6 semanas.",
+decisivo:"Pródromo e fase ativa somam mais de 6 meses, com mais de 1 mês de fase ativa.",
+diferencial:"Contar só as 6 semanas de vozes levaria ao esquizofreniforme, mas o pródromo entra na contagem dos 6 meses.",
+confirmar:"Manter as exclusões (humor, substâncias, condições médicas) e perguntar sobre história de TEA ou transtorno da comunicação na infância."},
+
+{id:"psic-04",tema:"psicose",tipo:"direta",alvo:"transtorno",
+texto:"Há 1 ano a pessoa tem certeza de que o cônjuge a trai, sem nenhuma evidência e sem aceitar argumentos contrários. Não há alucinações proeminentes, discurso desorganizado nem sintomas negativos. Fora do tema do ciúme, trabalha e mantém amizades normalmente.",
+pergunta:"Qual transtorno do espectro psicótico é esse?",
+resp:"delirante",alts:["esquizofrenia","breve","tocInsight"],esp:[ESP_PSICOSE],
+pistas:["Conte quantos dos cinco domínios psicóticos estão presentes.","Um só domínio, por mais de 1 mês, com funcionamento preservado fora do tema."],
+decisivo:"Delírio por pelo menos 1 mês, sem nunca preencher o critério sintomático da esquizofrenia e com funcionamento relativamente preservado.",
+diferencial:"A esquizofrenia exigiria pelo menos 2 domínios e prejuízo funcional importante. O psicótico breve dura menos de 1 mês.",
+confirmar:"Que o delírio não ocorra só durante episódios de humor e não seja melhor explicado por substância, condição médica, TOC ou dismórfico com insight ausente."},
+
+{id:"psic-05",tema:"psicose",tipo:"diferencial",alvo:"transtorno",
+texto:"Ana, 34 anos, tem delírios persecutórios e ouve vozes há 3 anos. Nesse período teve episódios maníacos completos que, somados, ocupam cerca de 2 anos. Entre dois desses episódios, passou cerca de 1 mês com humor estável, mas as vozes e a convicção de perseguição continuaram. Substâncias e condições médicas foram descartadas.",
+pergunta:"Qual transtorno, com o subtipo?",
+resp:"esqzBip",alts:["bip1Psic","esquizofrenia","esqzDep"],
+esp:[[["esquizoafetivo","transtorno esquizoafetivo"],"Especifique o subtipo: bipolar ou depressivo?"]],
+pistas:["Pergunte se a psicose aparece também fora dos episódios de humor e por quanto tempo.","Há pelo menos 2 semanas de psicose sem episódio de humor, e os episódios de humor ocupam a maior parte do curso."],
+quadro:"Delírios e alucinações persistentes, com episódios maníacos completos.",
+historia:"3 anos de psicose; mania em cerca de 2 desses anos; cerca de 1 mês de psicose com humor estável.",
+decisivo:"Psicose por pelo menos 2 semanas sem episódio de humor, com episódios de humor na maior parte do curso. A presença de mania define o tipo bipolar.",
+diferencial:"No bipolar I com características psicóticas, a psicose apareceria só durante os episódios. Na esquizofrenia, o humor ocuparia uma parte minoritária do curso.",
+confirmar:"Que o núcleo sintomático da esquizofrenia ocorreu junto do episódio de humor, além das exclusões clínicas."},
+
+{id:"psic-06",tema:"psicose",tipo:"vinheta",alvo:"transtorno",
+texto:"Sérgio, 58 anos, está há 5 semanas profundamente triste, sem prazer em nada, dormindo pouco, perdeu 6 kg e se culpa por tudo. Há 2 semanas afirma que cometeu um crime imperdoável e que merece ser preso, embora nada sustente isso. Nunca teve mania, hipomania ou psicose fora deste período. Antes, trabalhava normalmente.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"tdmPsic",padroes:["(depress|tdm|edm).*(psicot|psicose|delir)"],alts:["esqzDep","delirante","esquizofrenia"],
+esp:[[["tdm","depressao","depressao maior","transtorno depressivo maior","episodio depressivo maior","edm"],"O transtorno de humor está certo. Que característica do episódio explica a convicção de ter cometido um crime?"]],
+pistas:["Observe quando a convicção começou em relação ao humor e qual é o tema dela.","O delírio combina com a culpa e aparece só durante o episódio depressivo."],
+quadro:"Humor deprimido, anedonia, insônia, perda de peso e culpa há 5 semanas, com delírio de culpa há 2 semanas.",
+historia:"Sem mania ou hipomania e sem psicose fora deste episódio; funcionamento normal antes.",
+decisivo:"A psicose aparece apenas dentro do episódio depressivo maior.",
+diferencial:"O esquizoafetivo exigiria pelo menos 2 semanas de delírios ou alucinações sem episódio de humor.",
+confirmar:"Risco suicida (culpa intensa e ideia de merecer punição), exclusões clínicas e se o delírio desaparece com a remissão do humor."},
+
+/* ---------- DEPRESSIVOS ---------- */
+{id:"dep-01",tema:"depressivos",tipo:"direta",alvo:"episodio",
+texto:"Pelo menos 5 de 9 sintomas no mesmo período de 2 semanas, sendo pelo menos um deles humor deprimido ou perda de interesse e prazer. Há mudança em relação ao funcionamento anterior e sofrimento ou prejuízo significativo.",
+pergunta:"Que episódio esses critérios definem?",
+resp:"edm",aceitas:["episodio depressivo"],alts:["distimia","hipomania","tdpm"],
+pistas:["Repare no número de sintomas, na duração mínima e no sintoma obrigatório.","5 de 9 sintomas, por pelo menos 2 semanas, com humor deprimido ou anedonia."],
+decisivo:"5 de 9 sintomas, por pelo menos 2 semanas, com pelo menos um sintoma nuclear, mudança e prejuízo.",
+diferencial:"O transtorno depressivo persistente pede pelo menos 2 anos de humor deprimido, com pelo menos 2 sintomas associados.",
+confirmar:"O episódio não é o diagnóstico final. Para nomear o transtorno, investigar mania ou hipomania, substâncias, condições médicas e transtornos psicóticos."},
+
+{id:"dep-02",tema:"depressivos",tipo:"vinheta",alvo:"info",
+texto:"Clara, 26 anos, está há 3 semanas triste quase todos os dias, perdeu o interesse pela faculdade, dorme 11 horas por noite, sente-se inútil e não consegue se concentrar. Faltou a provas. O episódio atual está bem caracterizado, mas a história ainda não foi investigada.",
+pergunta:"Que dado da história decide entre transtorno depressivo maior e depressão no curso de um transtorno bipolar?",
+resp:{n:"História de mania ou hipomania",s:["historia de mania ou hipomania","mania ou hipomania","historia de mania","historia de hipomania","episodios de mania","episodios maniacos ou hipomaniacos","bipolaridade","historia de bipolaridade","energia aumentada","menor necessidade de sono"]},
+padroes:["mania","bipolar","energia aument","necessidade de sono"],
+alts:[{n:"Duração de pelo menos 2 anos",s:["duracao de 2 anos","2 anos","dois anos","duracao"]},{n:"Padrões restritos na infância",s:["padroes restritos","padroes restritos na infancia"]},{n:"Preocupação excessiva há 6 meses",s:["preocupacao excessiva","preocupacao","ansiedade"]}],
+pistas:["O episódio atual pode ser idêntico nos dois diagnósticos. O que os separa está no passado.","Procure períodos de energia aumentada, menor necessidade de sono e mudança de comportamento notada por outras pessoas."],
+quadro:"Episódio depressivo maior: humor deprimido, anedonia, hipersonia, inutilidade e dificuldade de concentração há 3 semanas, com prejuízo acadêmico.",
+historia:"Ainda não investigada.",
+hipotese:"Episódio depressivo maior atual. O transtorno depende da história de mania ou hipomania.",
+decisivo:"Sem história de mania ou hipomania, a hipótese é transtorno depressivo maior. Com ela, é transtorno bipolar.",
+diferencial:"A duração de 2 anos só importa para o transtorno depressivo persistente e não separa depressão unipolar de bipolar.",
+confirmar:"Perguntar também sobre pensamentos de morte e ideação suicida, substâncias e condições médicas."},
+
+{id:"dep-03",tema:"depressivos",tipo:"vinheta",alvo:"transtorno",
+texto:"Tereza, 41 anos, diz que “sempre foi assim”. Há cerca de 4 anos sente-se para baixo na maior parte do dia, na maioria dos dias, come pouco, tem pouca energia e acha que não é capaz. Nunca ficou mais de um mês sem esses sintomas. Continua trabalhando, com esforço e sofrimento. Nunca teve mania ou hipomania.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"distimia",alts:["tdm","ciclotimia","tag"],
+pistas:["Olhe a duração do humor deprimido e quantos sintomas o acompanham.","Humor deprimido crônico por pelo menos 2 anos, com pelo menos 2 sintomas associados e sem intervalos longos."],
+quadro:"Humor deprimido na maior parte do dia, apetite reduzido, pouca energia e baixa autoestima.",
+historia:"Curso de cerca de 4 anos, sem intervalos acima de 2 meses e sem mania ou hipomania.",
+decisivo:"Pelo menos 2 anos de humor deprimido com pelo menos 2 sintomas associados e intervalos de no máximo 2 meses.",
+diferencial:"O transtorno depressivo maior pede um episódio com pelo menos 5 sintomas em 2 semanas. Aqui, o dado central é o curso crônico. Se em algum momento houver episódio depressivo maior contínuo, ele pode fazer parte do quadro persistente.",
+confirmar:"Se algum período preencheu episódio depressivo maior, além das exclusões clínicas e por substâncias."},
+
+{id:"dep-04",tema:"depressivos",tipo:"vinheta",alvo:"transtorno",
+texto:"Bianca, 29 anos, conta que, na semana antes da menstruação, fica muito irritável, chora com facilidade, sente-se tensa, sem energia e com muita vontade de comer doces, e acaba brigando com colegas. Os sintomas melhoram poucos dias depois do início do fluxo e somem na semana seguinte. Isso aconteceu na maioria dos ciclos do último ano.",
+pergunta:"Qual transtorno é a hipótese a investigar?",
+resp:"tdpm",alts:["tdm","distimia","tag"],
+esp:[[["tpm","tensao pre menstrual","sindrome pre menstrual"],"TPM é um termo popular. Qual é o nome do transtorno no DSM-5?"]],
+pistas:["Repare em que momento do ciclo os sintomas aparecem e desaparecem.","Sintomas na semana anterior à menstruação, melhora nos primeiros dias e ausência na semana seguinte, na maioria dos ciclos."],
+quadro:"Irritabilidade intensa, labilidade, tensão, falta de energia e desejo por doces, com conflitos no trabalho.",
+historia:"Padrão cíclico na maioria dos ciclos do último ano.",
+decisivo:"Os sintomas acompanham as fases do ciclo e ficam mínimos ou ausentes depois da menstruação.",
+diferencial:"No transtorno depressivo maior, os sintomas não se restringem à fase pré-menstrual. Uma piora pré-menstrual de um transtorno presente nas outras semanas não é TDPM.",
+confirmar:"Registros diários prospectivos em pelo menos dois ciclos sintomáticos antes de confirmar."},
+
+{id:"dep-05",tema:"depressivos",tipo:"vinheta",alvo:"transtorno",
+texto:"Rafael, 45 anos, nunca teve episódios de humor. Começou a usar corticoide em dose alta para tratar uma crise grave de asma. Cerca de 10 dias depois, passou a ficar triste, sem prazer, com insônia e muito irritado. Os sintomas pioraram quando a dose foi aumentada.",
+pergunta:"Qual hipótese deve ser investigada primeiro?",
+resp:"depInduz",padroes:["induzid","medicament","corticoid"],alts:["tdm","depMedica","distimia"],
+pistas:["Reconstrua a cronologia: o que mudou pouco antes de os sintomas começarem?","Os sintomas surgiram depois de iniciar um medicamento e acompanham a dose."],
+quadro:"Humor deprimido, anedonia, insônia e irritabilidade.",
+historia:"Sem episódios prévios; início cerca de 10 dias após o corticoide, com piora no aumento da dose.",
+decisivo:"Relação temporal entre a exposição ao medicamento e o início e a evolução dos sintomas, sem história prévia.",
+diferencial:"No transtorno depressivo maior, os sintomas não dependem da exposição. A hipótese de condição médica exigiria evidência de relação fisiopatológica com a doença.",
+confirmar:"A evolução após ajuste ou suspensão (sempre com orientação médica), a ausência de episódios independentes e o risco."},
+
+/* ---------- BIPOLARES ---------- */
+{id:"bip-01",tema:"bipolares",tipo:"direta",alvo:"episodio",
+texto:"Há 10 dias: humor eufórico e energia muito aumentada. Dorme 3 horas por noite e acorda descansada, fala sem parar, pula de um assunto para outro e gastou todas as economias. Precisou ser internada.",
+pergunta:"Qual é o episódio atual?",
+resp:"mania",alts:["hipomania","edm","ciclotimia"],esp:[ESP_TRANST_NO_EPIS],
+pistas:["Avalie a duração e a gravidade da mudança de funcionamento.","Pelo menos 1 semana e internação necessária."],
+decisivo:"Pelo menos 1 semana de ativação, com prejuízo acentuado e necessidade de internação.",
+diferencial:"A hipomania exige pelo menos 4 dias, sem prejuízo acentuado, internação ou psicose.",
+confirmar:"Exclusões por substâncias e condições médicas. Para o transtorno, um episódio maníaco basta para bipolar I."},
+
+{id:"bip-02",tema:"bipolares",tipo:"direta",alvo:"episodio",
+texto:"Cinco dias consecutivos de humor expansivo e mais energia, com menor necessidade de sono, mais fala e pensamentos acelerados. Os colegas notaram a mudança, mas ele continuou trabalhando, sem prejuízo acentuado. Não houve internação nem sintomas psicóticos.",
+pergunta:"Qual é o episódio?",
+resp:"hipomania",alts:["mania","ciclotimia","edm"],esp:[ESP_TRANST_NO_EPIS],
+pistas:["Compare a duração e a gravidade com os limites dos episódios de ativação do humor.","Pelo menos 4 dias, mudança observável, sem prejuízo acentuado, internação ou psicose."],
+decisivo:"Pelo menos 4 dias consecutivos, mudança notada por outras pessoas e ausência de prejuízo acentuado, internação ou psicose.",
+diferencial:"A mania exigiria pelo menos 1 semana (ou internação) com prejuízo acentuado ou psicose.",
+confirmar:"Pelo menos 3 sintomas (aqui: sono, fala e pensamentos) e exclusões. Para o transtorno, investigar episódio depressivo maior (bipolar II)."},
+
+{id:"bip-03",tema:"bipolares",tipo:"vinheta",alvo:"transtorno",
+texto:"Eduardo, 31 anos, procura atendimento por 3 semanas de tristeza, perda de prazer, insônia, cansaço e culpa. Há 1 ano, por cerca de 9 dias, dormiu 3 horas por noite sem cansaço, falou sem parar, fez compras de milhares de reais e foi afastado do trabalho por conflitos. Não usava substâncias na época.",
+pergunta:"Qual é o transtorno ao longo da vida?",
+resp:"bip1",alts:["bip2","tdm","ciclotimia"],esp:[ESP_BIPOLAR,ESP_EPISODIO],
+pistas:["O motivo da consulta é depressivo, mas olhe o antecedente: duração e gravidade.","O episódio passado durou mais de 1 semana e causou prejuízo acentuado."],
+quadro:"Episódio depressivo atual: tristeza, anedonia, insônia, cansaço e culpa há 3 semanas.",
+historia:"Há 1 ano, 9 dias de menor necessidade de sono, fala aumentada e gastos excessivos, com afastamento do trabalho, sem substâncias.",
+decisivo:"O episódio passado durou pelo menos 1 semana e causou prejuízo acentuado: é uma hipótese de mania.",
+diferencial:"O bipolar II exigiria hipomania sem prejuízo acentuado e nenhuma história de mania.",
+confirmar:"Exclusões clínicas e por substâncias do episódio passado, número de sintomas e risco suicida no episódio atual."},
+
+{id:"bip-04",tema:"bipolares",tipo:"vinheta",alvo:"transtorno",
+texto:"Laura, 28 anos, está há 1 mês com humor deprimido, perda de prazer, hipersonia, fadiga e dificuldade de concentração, e trancou a faculdade. Há 2 anos, por 5 dias, ficou mais falante, dormia 4 horas sem cansaço e começou vários projetos. Os amigos notaram, mas ela trabalhou normalmente e diz que foi “a semana mais produtiva da vida”. Nunca foi internada nem teve psicose.",
+pergunta:"Qual é o transtorno ao longo da vida?",
+resp:"bip2",alts:["bip1","tdm","ciclotimia"],esp:[ESP_BIPOLAR,ESP_EPISODIO],
+pistas:["Classifique o antecedente pelo tempo e pela gravidade: houve prejuízo acentuado?","5 dias, mudança notada por outras pessoas, sem prejuízo acentuado, internação ou psicose, mais um episódio depressivo maior atual."],
+quadro:"Episódio depressivo maior há 1 mês, com humor deprimido, anedonia, hipersonia, fadiga e dificuldade de concentração; trancou a faculdade.",
+historia:"Há 2 anos, 5 dias de ativação com menor necessidade de sono, fala aumentada e mais atividades, notados por amigos, sem prejuízo acentuado, internação ou psicose.",
+decisivo:"Hipomania (pelo menos 4 dias, mudança observável, sem prejuízo acentuado) mais episódio depressivo maior, sem mania.",
+diferencial:"O bipolar I exigiria um episódio maníaco: pelo menos 1 semana ou internação, com prejuízo acentuado ou psicose.",
+confirmar:"Exclusões e que o período de ativação não foi induzido por substância. Mesmo vivida como produtiva, a hipomania conta para o diagnóstico."},
+
+{id:"bip-05",tema:"bipolares",tipo:"vinheta",alvo:"transtorno",
+texto:"Há 3 anos, Pedro alterna semanas em que fica mais falante e animado e dorme menos com semanas de desânimo e pessimismo. Nenhum desses períodos preencheu critérios de hipomania ou de episódio depressivo maior. As oscilações ocupam a maior parte do tempo, ele nunca passou mais de um mês sem elas, e isso atrapalha os estudos.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"ciclotimia",alts:["bip2","distimia","tdm"],esp:[ESP_BIPOLAR],
+pistas:["Os períodos chegam a preencher critérios de episódio completo?","Oscilações abaixo do limiar por pelo menos 2 anos, sem intervalos acima de 2 meses."],
+quadro:"Oscilações de humor para cima e para baixo abaixo do limiar de episódio, com prejuízo nos estudos.",
+historia:"Curso de 3 anos, oscilações na maior parte do tempo, sem episódio completo.",
+decisivo:"Pelo menos 2 anos de sintomas hipomaníacos e depressivos que nunca atingiram episódio completo, presentes pelo menos metade do tempo, sem intervalos acima de 2 meses.",
+diferencial:"O bipolar II exigiria pelo menos uma hipomania completa e um episódio depressivo maior.",
+confirmar:"Que nunca houve episódio maníaco, hipomaníaco ou depressivo maior completo, além das exclusões por substâncias e condições médicas."},
+
+{id:"bip-06",tema:"bipolares",tipo:"diferencial",alvo:"sinal",
+texto:"Duas pessoas dormem cerca de 3 horas por noite há 6 dias. A primeira acorda exausta, preocupada com as dívidas e irritada pela falta de descanso. A segunda acorda cheia de energia, começa vários projetos e fala sem parar; os colegas estranharam a mudança.",
+pergunta:"Como se chama a alteração de sono da segunda pessoa?",
+resp:{n:"Menor necessidade de sono",s:["menor necessidade de sono","diminuicao da necessidade de sono","reducao da necessidade de sono","necessidade de sono diminuida","necessidade de sono reduzida","necessidade reduzida de sono","necessidade diminuida de sono","menos necessidade de sono","pouca necessidade de sono"]},
+padroes:["necessidade.*sono"],
+alts:[{n:"Insônia",s:["insonia","insonia inicial","insonia de manutencao"]},{n:"Hipersonia",s:["hipersonia","dormir demais"]},{n:"Despertar precoce",s:["despertar precoce","insonia terminal"]}],
+esp:[[["hipomania","mania","episodio hipomaniaco","episodio maniaco"],"Pode ser o episódio a investigar, mas a pergunta pede o nome da alteração de sono."]],
+pistas:["Compare como cada pessoa se sente durante o dia depois de dormir pouco.","Dormir pouco e se sentir descansada é diferente de não conseguir dormir."],
+decisivo:"A segunda pessoa dorme pouco e se sente cheia de energia, sem cansaço.",
+diferencial:"A insônia (primeira pessoa) é dificuldade de iniciar ou manter o sono, com cansaço e sofrimento no dia seguinte.",
+confirmar:"Na segunda pessoa, investigar hipomania ou mania: pelo menos 3 sintomas, duração (4 dias ou 1 semana) e grau de prejuízo."},
+
+/* ---------- ANSIOSOS ---------- */
+{id:"ans-01",tema:"ansiosos",tipo:"direta",alvo:"transtorno",
+texto:"Preocupação excessiva e difícil de controlar com trabalho, saúde e dinheiro, na maioria dos dias, há 8 meses. Junto com ela, tensão muscular, cansaço fácil e sono ruim.",
+pergunta:"Qual transtorno ansioso é esse?",
+resp:"tag",alts:["panico","ansSocial","toc"],
+pistas:["Identifique a ameaça central: um objeto, um ataque, a avaliação dos outros ou vários problemas da vida?","Preocupação com vários temas, por pelo menos 6 meses, com pelo menos 3 sintomas associados em adultos."],
+decisivo:"Preocupação excessiva em vários temas, difícil de controlar, por pelo menos 6 meses, com 3 sintomas associados.",
+diferencial:"No TOC, há intrusões recorrentes e indesejadas, com tentativa de suprimir ou neutralizar. Aqui são preocupações com problemas possíveis da vida.",
+confirmar:"Prejuízo ou sofrimento e exclusão de substâncias e condições médicas."},
+
+{id:"ans-02",tema:"ansiosos",tipo:"vinheta",alvo:"transtorno",
+texto:"Fernanda, 30 anos, teve 4 crises súbitas nos últimos 2 meses, uma delas enquanto via TV em casa, com palpitações, falta de ar, tremor, tontura e medo de morrer, atingindo o pico em minutos. Os exames cardiológicos foram normais. Desde a primeira crise, há 6 semanas, passa o dia com medo de ter outra e parou de fazer exercício para não acelerar o coração. Continua saindo sozinha, usando ônibus e indo a lugares cheios sem medo.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"panico",alts:["agorafobia","ataque","fobiaEsp"],
+pistas:["As crises aconteceram em situações previsíveis? E o que mudou depois delas?","Ataques inesperados e recorrentes, seguidos de pelo menos 1 mês de preocupação e mudança de comportamento."],
+quadro:"Ataques súbitos com pico em minutos (palpitações, falta de ar, tremor, tontura, medo de morrer), preocupação constante com nova crise e abandono do exercício.",
+historia:"4 ataques em 2 meses, um em casa sem gatilho; preocupação há 6 semanas; exames cardíacos normais.",
+decisivo:"Ataques inesperados recorrentes mais pelo menos 1 mês de preocupação persistente e mudança de comportamento.",
+diferencial:"A agorafobia exigiria medo de não conseguir escapar ou receber ajuda em pelo menos 2 categorias de situação, e ela continua usando ônibus e indo a lugares cheios. “Ataque de pânico” nomeia o evento, que pode ocorrer em vários transtornos.",
+confirmar:"Substâncias (como cafeína e estimulantes) e outras condições médicas."},
+
+{id:"ans-03",tema:"ansiosos",tipo:"vinheta",alvo:"transtorno",
+texto:"Rodrigo, 35 anos, evita ônibus e metrô. Ele explica: “Se eu passar mal ali dentro, não vou conseguir sair nem ter quem me ajude”. Pelo mesmo motivo, só vai a shopping lotado e a filas de banco se a irmã for junto. Isso acontece há 8 meses, e ele recusou uma vaga de emprego por causa do trajeto.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"agorafobia",alts:["ansSocial","fobiaEsp","panico"],
+pistas:["Procure a frase que diz o que ele acha que vai acontecer.","O medo é de não conseguir escapar ou receber ajuda, em mais de uma categoria de situação."],
+quadro:"Evitação de transporte público, multidões e filas, ou enfrentamento só com companhia.",
+historia:"Curso de 8 meses, com prejuízo profissional.",
+decisivo:"Medo de não conseguir escapar ou receber ajuda em pelo menos 2 categorias (transporte público e fila/multidão), com evitação ou necessidade de companhia.",
+diferencial:"Na fobia específica, o medo se limita a um objeto ou situação. Na ansiedade social, o medo é de ser avaliado negativamente.",
+confirmar:"Se também há ataques inesperados com preocupação depois (o transtorno de pânico pode coexistir) e se o medo é desproporcional ao perigo real."},
+
+{id:"ans-04",tema:"ansiosos",tipo:"diferencial",alvo:"transtorno",
+texto:"Duas pessoas evitam o ônibus lotado. Rodrigo diz: “Se eu passar mal aqui, não vou conseguir sair nem receber ajuda”, e sente o mesmo em filas e no shopping. Beatriz diz: “Vão perceber que estou tremendo e vão rir de mim”. Ela também evita comer no refeitório, falar em reuniões e apresentar trabalhos há 1 ano, com prejuízo na faculdade.",
+pergunta:"Qual é a hipótese para Beatriz?",
+resp:"ansSocial",alts:["agorafobia","fobiaEsp","panico"],
+pistas:["Procure a frase que diz o que Beatriz acha que vai acontecer.","O medo dela é ser observada e avaliada negativamente."],
+decisivo:"A ameaça central é ser observada e avaliada negativamente, em várias situações sociais e de desempenho.",
+diferencial:"Rodrigo é que aponta para agorafobia: o medo dele é ficar sem saída ou sem ajuda, não o julgamento dos outros.",
+confirmar:"Desproporção, sofrimento ou prejuízo e o curso (tipicamente de 6 meses ou mais). Se houver déficits sociais desde o desenvolvimento, considerar TEA, que pode coexistir."},
+
+{id:"ans-05",tema:"ansiosos",tipo:"direta",alvo:"transtorno",
+texto:"Medo imediato e desproporcional quase sempre que vê um cachorro, mesmo preso na coleira. Há anos evita ruas onde há cachorros e sofre quando precisa visitar amigos que têm um. Não há outros medos relevantes.",
+pergunta:"Qual transtorno ansioso é esse?",
+resp:"fobiaEsp",alts:["agorafobia","panico","tag"],
+pistas:["O medo é de várias situações ou de algo bem delimitado?","Medo imediato de um objeto específico, com evitação e curso longo."],
+decisivo:"Medo imediato e desproporcional ligado a um objeto delimitado, quase sempre que há exposição, com evitação persistente.",
+diferencial:"A agorafobia envolve medo de ficar sem saída ou ajuda em várias categorias de situação, não um objeto específico.",
+confirmar:"Sofrimento ou prejuízo e curso tipicamente de 6 meses ou mais."},
+
+{id:"ans-06",tema:"ansiosos",tipo:"vinheta",alvo:"transtorno",
+texto:"Helena, 6 anos, fala normalmente e com frases completas em casa, com os pais e os primos. Na escola, desde o início do ano (há 4 meses), não fala com professores nem com colegas; só aponta e balança a cabeça. Português é sua língua materna, e a avaliação de linguagem foi normal. As professoras não conseguem avaliar a leitura dela.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"mutismoSel",alts:["ansSocial","tea","separacao"],
+esp:[[["mutismo"],"Especifique: que tipo de mutismo aparece só em alguns contextos?"]],
+pistas:["Compare a fala em casa e na escola.","A fala está preservada em um contexto e bloqueada onde se espera que ela fale, por mais de um mês."],
+quadro:"Ausência de fala na escola, com interferência no desempenho escolar.",
+historia:"Fala normal em casa; início com a entrada na escola há 4 meses; idioma e linguagem sem alterações.",
+decisivo:"Fala preservada em casa e bloqueada na escola, por mais de 1 mês, não limitado ao primeiro mês escolar.",
+diferencial:"Na ansiedade social, o medo de avaliação aparece em várias situações sociais, mas a fala não costuma ficar bloqueada só em um contexto. No TEA, as dificuldades de comunicação aparecem em todos os contextos desde o desenvolvimento.",
+confirmar:"Domínio do idioma e transtornos da comunicação (já avaliados) e possível ansiedade social associada."},
+
+{id:"ans-07",tema:"ansiosos",tipo:"direta",alvo:"transtorno",
+texto:"Criança de 8 anos, há 6 semanas: sofre muito antes de ir para a escola, teme que algo aconteça com a mãe enquanto está fora, recusa dormir na casa da avó e tem dor de barriga nos dias de aula.",
+pergunta:"Qual transtorno ansioso é esse?",
+resp:"separacao",alts:["tag","ansSocial","panico"],
+pistas:["Qual é a ameaça central: a avaliação dos outros, vários problemas ou ficar longe de alguém?","Pelo menos 3 manifestações ligadas ao afastamento de uma figura de apego, por 4 semanas ou mais."],
+decisivo:"Quatro manifestações ligadas ao afastamento da mãe (sofrimento antecipatório, medo de que algo aconteça a ela, recusa de dormir fora e sintomas físicos), por mais de 4 semanas.",
+diferencial:"No TAG, a preocupação se espalha por vários temas. Aqui ela gira em torno da separação.",
+confirmar:"Prejuízo escolar ou familiar e se a recusa escolar não se deve a medo de avaliação (ansiedade social)."},
+
+/* ---------- TOC E RELACIONADOS ---------- */
+{id:"toc-01",tema:"toc",tipo:"direta",alvo:"transtorno",
+texto:"Pensamentos intrusivos e indesejados sobre contaminação, seguidos de lavar as mãos até ferir a pele, mais de 2 horas por dia, para aliviar o desconforto. A pessoa reconhece que o medo é exagerado.",
+pergunta:"Qual transtorno é esse?",
+resp:"toc",alts:["tag","fobiaEsp","delirante"],
+esp:[[["obsessao","compulsao","obsessoes","compulsoes"],"Esse é um dos fenômenos. A pergunta pede o transtorno."]],
+pistas:["Observe a sequência: intrusão, desconforto, ritual, alívio.","Pensamento intrusivo e indesejado mais um ritual para neutralizar, consumindo mais de 1 hora por dia."],
+decisivo:"Obsessões (intrusões de contaminação) e compulsões (lavagem) que consomem mais de 1 hora por dia.",
+diferencial:"Na fobia específica, o medo é imediato diante do objeto e leva à evitação, sem o ciclo de intrusão e ritual de neutralização.",
+confirmar:"Grau de insight (aqui, bom ou razoável) e exclusões."},
+
+{id:"toc-02",tema:"toc",tipo:"diferencial",alvo:"sinal",
+texto:"Na avaliação, Gustavo relata: “Toda vez que me vem a imagem de alguém da minha família sofrendo um acidente, repito mentalmente uma oração sete vezes, até sentir que está tudo bem”.",
+pergunta:"Como se classifica a repetição mental da oração?",
+resp:"compulsao",alts:["obsessao","delirio","tique"],
+esp:[[["toc","transtorno obsessivo compulsivo"],"TOC é o transtorno. A pergunta pede o fenômeno: como se chama a repetição da oração?"]],
+pistas:["Pergunte para que serve a repetição.","A oração é repetida, seguindo uma regra, para aliviar o desconforto causado pela imagem."],
+decisivo:"A repetição responde à imagem intrusiva e segue uma regra (sete vezes) para reduzir o desconforto e prevenir algo temido.",
+diferencial:"A obsessão é a imagem intrusiva do acidente, e a oração é a resposta a ela. Um delírio seria uma convicção integrada à interpretação da realidade, sem esse ciclo de intrusão e neutralização.",
+confirmar:"Tempo gasto (mais de 1 hora por dia) ou sofrimento e prejuízo para pensar em TOC, além do grau de insight."},
+
+{id:"toc-03",tema:"toc",tipo:"diferencial",alvo:"sinal",
+texto:"Tiago, 12 anos, pisca com força e dá uma sacudida rápida no ombro várias vezes ao dia. Ele descreve uma “coceira por dentro” no ombro que alivia depois do movimento. Não tem pensamento de que algo ruim vai acontecer e não segue nenhuma regra.",
+pergunta:"Como se classifica o movimento?",
+resp:"tique",alts:["compulsao","estereotipia","maneirismo"],
+esp:[[["toc","tourette","sindrome de tourette"],"Pode ser um diagnóstico a investigar, mas a pergunta pede o fenômeno motor."]],
+pistas:["Pergunte o que vem antes do movimento e para que ele serve.","Movimento breve e súbito, precedido por uma sensação corporal de urgência, sem função de prevenir algo."],
+decisivo:"Movimento breve e súbito, precedido por sensação corporal de urgência, sem pensamento temido nem regra.",
+diferencial:"A compulsão é feita para aliviar desconforto ligado a uma obsessão ou para cumprir uma regra rígida. A função da repetição é o que separa os dois.",
+confirmar:"Tipos e duração dos tiques (provisório: menos de 1 ano; persistente ou Tourette: mais de 1 ano) e se há tiques vocais."},
+
+{id:"toc-04",tema:"toc",tipo:"vinheta",alvo:"transtorno",
+texto:"Mariana, 22 anos, passa 3 horas por dia se olhando no espelho e comparando o próprio nariz com o de outras pessoas, convencida de que ele é “torto e horrível”. Amigos e o dermatologista não veem nenhum defeito. Ela usa máscara para sair, evita fotos e cancela encontros.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"dismorfico",alts:["ansSocial","toc","delirante"],
+pistas:["O foco da preocupação é ser avaliada em geral ou um detalhe da aparência?","Defeito percebido que os outros não veem, com espelho, comparação e camuflagem."],
+quadro:"Preocupação com um defeito no nariz que ninguém percebe, com checagem no espelho, comparação, camuflagem e evitação.",
+historia:"Consome 3 horas por dia e prejudica a vida social.",
+decisivo:"Preocupação com um defeito percebido na aparência, mínimo ou imperceptível para os outros, com comportamentos repetitivos.",
+diferencial:"Na ansiedade social, o medo é de ser avaliada negativamente em situações sociais. Aqui, a evitação vem do defeito percebido.",
+confirmar:"Grau de insight (a convicção forte pode indicar insight pobre ou ausente) e o nível de sofrimento e prejuízo."},
+
+{id:"toc-05",tema:"toc",tipo:"vinheta",alvo:"transtorno",
+texto:"Seu Jorge, 67 anos, guarda jornais, embalagens e sacolas há décadas. Sente angústia intensa só de pensar em jogar algo fora e diz que “tudo pode servir”. A sala e a cozinha não podem mais ser usadas.",
+pergunta:"Qual transtorno é a hipótese principal?",
+resp:"acumulacao",alts:["toc","delirante","tdm"],
+pistas:["O problema central é guardar ou descartar?","Dificuldade persistente de descartar, sofrimento ao descartar e espaços que não podem mais ser usados."],
+quadro:"Acúmulo de objetos que impede o uso da sala e da cozinha.",
+historia:"Dificuldade persistente, há décadas, de descartar, com necessidade de guardar e angústia ao jogar fora.",
+decisivo:"Dificuldade persistente de descartar, ligada à necessidade de guardar e ao sofrimento ao descartar, comprometendo o uso dos espaços.",
+diferencial:"No TOC, guardar seria uma resposta a obsessões (por exemplo, medo de contaminação ou de causar dano), não o desejo de guardar.",
+confirmar:"Condição médica ou neurológica (como declínio cognitivo) e se a acumulação não é melhor explicada por outro transtorno."},
+
+{id:"toc-06",tema:"toc",tipo:"direta",alvo:"transtorno",
+texto:"Arranca fios de cabelo repetidamente, com falhas visíveis no couro cabeludo, e já tentou várias vezes parar sem conseguir.",
+pergunta:"Qual transtorno é esse?",
+resp:"trico",alts:["escoriacao","toc","dismorfico"],
+pistas:["O comportamento repetitivo é dirigido a qual parte do corpo?","Arrancar cabelo ou pelos com perda visível e tentativas de parar."],
+decisivo:"Arrancar cabelo de forma repetida, com perda visível e tentativas frustradas de reduzir ou parar.",
+diferencial:"No transtorno de escoriação, o comportamento é cutucar ou beliscar a pele, provocando lesões.",
+confirmar:"Sofrimento ou prejuízo e se o comportamento não é melhor explicado por outro transtorno, como uma preocupação com a aparência."},
+
+/* ---------- CATATONIA ---------- */
+{id:"cat-01",tema:"catatonia",tipo:"direta",alvo:"sindrome",
+texto:"Presença de pelo menos 3 de 12 sinais psicomotores, como estupor, mutismo e negativismo. Pode acompanhar transtornos do humor, psicóticos, do neurodesenvolvimento ou condições médicas.",
+pergunta:"Que síndrome é essa?",
+resp:"catatonia",alts:["lentif","esquizofrenia","estereotipia"],
+esp:[[["estupor","mutismo","negativismo"],"Esse é um dos sinais. A pergunta pede a síndrome."]],
+pistas:["É um conjunto de sinais psicomotores que pode aparecer em vários transtornos.","Pelo menos 3 de 12 sinais."],
+decisivo:"Pelo menos 3 de 12 sinais psicomotores formando uma síndrome que pode se associar a vários quadros.",
+diferencial:"A lentificação depressiva deixa fala e movimentos mais lentos, mas não forma o conjunto de sinais específicos.",
+confirmar:"A condição associada e sinais de urgência (imobilidade prolongada, baixa ingestão, febre, instabilidade autonômica)."},
+
+{id:"cat-02",tema:"catatonia",tipo:"direta",alvo:"sinal",
+texto:"Durante a entrevista, sem que ninguém a toque, a paciente levanta o braço sozinha e o mantém erguido por vários minutos, contra a gravidade.",
+pergunta:"Qual sinal é esse?",
+resp:"posturacao",alts:["catalepsia","flexCerea","maneirismo"],esp:[ESP_SINDROME_CAT],
+pistas:["Pergunte quem iniciou a posição.","A própria pessoa assume e mantém a posição contra a gravidade."],
+decisivo:"A própria paciente assumiu espontaneamente a posição e a mantém contra a gravidade.",
+diferencial:"Na catalepsia, é o examinador quem coloca o corpo na posição, e a pessoa a mantém.",
+confirmar:"Outros sinais (pelo menos 3 para a síndrome catatônica) e a condição associada."},
+
+{id:"cat-03",tema:"catatonia",tipo:"diferencial",alvo:"sinal",
+texto:"Dois pacientes estão com o braço erguido há vários minutos, contra a gravidade. O primeiro levantou o braço sozinho, sem que ninguém o tocasse. No segundo, foi o examinador quem colocou o braço nessa posição, sem sentir resistência particular ao movê-lo, e o paciente a manteve.",
+pergunta:"Qual sinal o segundo paciente apresenta?",
+resp:"catalepsia",alts:["posturacao","flexCerea","negativismo"],esp:[ESP_SINDROME_CAT],
+pistas:["Compare quem iniciou a posição em cada paciente e o que o examinador sentiu ao mover.","O examinador coloca a posição e a pessoa a mantém, sem resistência descrita."],
+decisivo:"O examinador colocou o corpo na posição, e o paciente a manteve contra a gravidade.",
+diferencial:"O primeiro paciente tem posturação (posição assumida espontaneamente). A flexibilidade cérea exigiria resistência leve e uniforme durante o movimento passivo.",
+confirmar:"Outros sinais catatônicos e a condição associada."},
+
+{id:"cat-04",tema:"catatonia",tipo:"direta",alvo:"sinal",
+texto:"Ao mover passivamente o cotovelo do paciente, o examinador sente uma resistência leve e uniforme, parecida com a de dobrar uma vela de cera.",
+pergunta:"Qual sinal é esse?",
+resp:"flexCerea",alts:["catalepsia","posturacao","negativismo"],esp:[ESP_SINDROME_CAT],
+pistas:["O dado está no que o examinador sente durante o movimento.","Resistência leve e uniforme ao mover passivamente."],
+decisivo:"Resistência leve e uniforme durante o movimento passivo.",
+diferencial:"Na catalepsia, o foco é a manutenção da posição colocada pelo examinador; no negativismo, há oposição ou ausência de resposta a instruções e estímulos.",
+confirmar:"Outros sinais catatônicos e a condição associada."},
+
+{id:"cat-05",tema:"catatonia",tipo:"vinheta",alvo:"sindrome",
+texto:"Dona Lúcia, 63 anos, está em episódio depressivo maior há 2 meses. Nos últimos 5 dias, parou de falar, fica horas numa posição que ela mesma assumiu e resiste quando tentam alimentá-la ou mudá-la de lugar. Está comendo e bebendo muito pouco. A família diz que, antes, ela só estava “mais lenta”.",
+pergunta:"Que síndrome deve ser investigada agora?",
+resp:"catatonia",aceitas:["catatonia associada a depressao","catatonia associada ao episodio depressivo","depressao com catatonia","tdm com catatonia","catatonia na depressao"],alts:["lentif","esquizofrenia","tdmPsic"],
+esp:[[["estupor","mutismo","negativismo","posturacao"],"Esse é um dos sinais. A pergunta pede a síndrome."]],
+pistas:["Separe o que é lentidão do que é sinal psicomotor específico. Quantos sinais específicos aparecem?","Mutismo, posturação e negativismo: três sinais."],
+quadro:"Mutismo, posturação, negativismo e baixa ingestão há 5 dias.",
+historia:"Episódio depressivo maior há 2 meses; antes, apenas lentificação.",
+hipotese:"Catatonia associada ao episódio depressivo maior.",
+decisivo:"Três sinais específicos (mutismo, posturação e negativismo), em mudança em relação à linha de base de lentificação.",
+diferencial:"A lentificação depressiva deixa fala e movimentos mais lentos, mas não explica mutismo, posturas mantidas e oposição ativa.",
+confirmar:"Urgência: a baixa ingestão exige avaliação imediata. Verificar febre, instabilidade autonômica e condições médicas associadas."},
+
+{id:"cat-06",tema:"catatonia",tipo:"direta",alvo:"sinal",
+texto:"O entrevistador pergunta: “Como a senhora está?”. A paciente responde: “Como a senhora está?”. Isso se repete com outras frases.",
+pergunta:"Qual sinal é esse?",
+resp:"ecolalia",alts:["ecopraxia","mutismo","maneirismo"],esp:[ESP_SINDROME_CAT],
+pistas:["O que está sendo imitado: fala ou movimento?","Imitação da fala de outra pessoa."],
+decisivo:"Imitação da fala do entrevistador.",
+diferencial:"A ecopraxia é a imitação dos movimentos de outra pessoa.",
+confirmar:"Outros sinais (pelo menos 3 para catatonia) e o contexto: a ecolalia também pode aparecer no TEA."},
+
+/* ---------- COMORBIDADE E RACIOCÍNIO LONGITUDINAL ---------- */
+{id:"com-01",tema:"comorbidade",tipo:"vinheta",alvo:"comorbidade",
+texto:"Davi, 10 anos. Desde os 3 anos tem pouca reciprocidade nas conversas, quase não compartilha interesses, usa pouco contato visual e tem dificuldade de fazer amigos. Insiste nas mesmas rotinas e fala quase só de trens. Também desde a pré-escola, em casa e na escola, perde o material, não termina tarefas, levanta da cadeira o tempo todo e interrompe os outros, inclusive durante atividades de que gosta.",
+pergunta:"Qual hipótese explica melhor o conjunto?",
+resp:{n:"Comorbidade: TEA + TDAH",s:["tea tdah","tdah tea","autismo tdah","tdah autismo"],combo:[["tea"],["tdah"]]},
+alts:[{n:"Somente TEA",s:["tea","autismo","somente tea","apenas tea","so tea"]},{n:"Somente TDAH",s:["tdah","somente tdah","apenas tdah","so tdah"]},{n:"Comunicação social pragmática + TDAH",s:["tcsp tdah","comunicacao social pragmatica tdah"],combo:[["tcsp"],["tdah"]]}],
+esp:[ESP_COMORB],
+pistas:["Separe os dados em dois padrões do neurodesenvolvimento. Cada um tem critérios próprios?","Há os dois blocos do TEA e, separadamente, desatenção e hiperatividade-impulsividade em dois contextos desde cedo."],
+quadro:"Déficits sociais, rotinas rígidas e interesse restrito; desatenção, hiperatividade e impulsividade em casa e na escola.",
+historia:"Os dois padrões começam no desenvolvimento.",
+hipotese:"Comorbidade entre TEA e TDAH.",
+decisivo:"Cada padrão tem história e critérios próprios. A desatenção aparece até em atividades de interesse, o que pesa contra explicá-la só pelo TEA.",
+diferencial:"“Somente TEA” deixaria sem explicação a desatenção e a hiperatividade em vários contextos. O transtorno da comunicação social pragmática não admite padrões restritos.",
+confirmar:"Contagem de sintomas do TDAH (6 por domínio até 16 anos) e se as dificuldades não são melhor explicadas por um só quadro."},
+
+{id:"com-02",tema:"comorbidade",tipo:"vinheta",alvo:"comorbidade",
+texto:"Vitória, 30 anos, tem diagnóstico de transtorno bipolar II. Desde os 15 anos, inclusive em longos períodos de humor estável, tem pensamentos intrusivos de que pode ter atropelado alguém e volta de carro várias vezes para conferir o caminho, perdendo cerca de 2 horas por dia. Ela acha o medo exagerado.",
+pergunta:"Qual hipótese explica melhor as intrusões e as conferências?",
+resp:{n:"TOC em comorbidade com o bipolar II",s:["toc","toc comorbido","transtorno obsessivo compulsivo","comorbidade com toc","toc em comorbidade"],combo:[["toc"],["bip2"]]},
+alts:[{n:"Sintomas do próprio transtorno bipolar II",s:["bipolar ii","parte do bipolar","parte do bipolar ii","sintoma do bipolar","sintomas do bipolar","hipomania"]},"delirante","tag"],
+esp:[ESP_COMORB],
+pistas:["Observe quando os rituais aparecem em relação aos episódios de humor.","Os rituais persistem fora dos episódios e seguem o ciclo intrusão, desconforto, ritual."],
+quadro:"Intrusões de ter causado dano e conferências repetidas, com cerca de 2 horas por dia e insight preservado.",
+historia:"Início na adolescência, presentes também em períodos de humor estável.",
+hipotese:"TOC comórbido ao transtorno bipolar II.",
+decisivo:"Obsessões e compulsões fora dos episódios de humor, com critérios próprios (mais de 1 hora por dia).",
+diferencial:"Se fossem parte do bipolar, os sintomas apareceriam só durante os episódios. Não há convicção delirante, e o tema não é preocupação com vários problemas da vida (TAG).",
+confirmar:"Os critérios próprios do TOC e o grau de insight. A persistência fora dos episódios é uma pista, não uma prova isolada."},
+
+{id:"com-03",tema:"comorbidade",tipo:"vinheta",alvo:"comorbidade",
+texto:"Carla, 38 anos, tem há 2 anos preocupação excessiva e difícil de controlar com trabalho, saúde dos filhos e dinheiro, com tensão muscular, inquietação e irritabilidade na maioria dos dias. Há 1 mês passou a ter humor deprimido, perda de prazer, insônia, fadiga e culpa intensa, e parou de trabalhar. Nunca teve mania nem hipomania.",
+pergunta:"Qual hipótese explica melhor o conjunto?",
+resp:{n:"Comorbidade: TAG + transtorno depressivo maior",s:["tag tdm","tdm tag","tag depressao","depressao tag","tag depressao maior"],combo:[["tag"],["tdm","edm"]]},
+alts:[{n:"Somente transtorno depressivo maior",s:["tdm","depressao","depressao maior","transtorno depressivo maior","somente tdm","apenas tdm"]},{n:"Somente TAG",s:["tag","somente tag","apenas tag","ansiedade generalizada"]},{n:"Distimia + TAG",s:["distimia tag"],combo:[["distimia"],["tag"]]}],
+esp:[ESP_COMORB],
+pistas:["Monte a linha do tempo: o que veio primeiro e há quanto tempo?","A preocupação crônica existe há 2 anos, antes e independentemente do episódio depressivo de 1 mês."],
+quadro:"Episódio depressivo maior atual (5 sintomas, 1 mês) e preocupação excessiva com sintomas associados.",
+historia:"Preocupação em vários domínios há 2 anos, antes do episódio depressivo; sem mania ou hipomania.",
+hipotese:"Comorbidade entre TAG e transtorno depressivo maior.",
+decisivo:"A preocupação atende aos critérios do TAG por conta própria e começou muito antes do episódio depressivo.",
+diferencial:"“Somente TDM” não explicaria 2 anos de preocupação antes do episódio. A distimia exigiria 2 anos de humor deprimido, que não é o caso.",
+confirmar:"Risco (culpa intensa), exclusões clínicas e por substâncias, e os critérios completos de cada quadro."},
+
+{id:"com-04",tema:"comorbidade",tipo:"diferencial",alvo:"comorbidade",
+texto:"Roberto recebeu diagnóstico de transtorno bipolar I depois de um episódio maníaco com internação há 3 anos. Agora está há 3 semanas com humor deprimido, perda de prazer, insônia, fadiga e culpa. Um colega de turma sugere registrar “bipolar I + transtorno depressivo maior”.",
+pergunta:"O episódio atual é comorbidade ou faz parte do mesmo transtorno?",
+resp:{n:"Parte do mesmo transtorno: episódio depressivo no curso do bipolar I",s:["parte do mesmo transtorno","mesmo transtorno","parte do bipolar","parte do bipolar i","curso do bipolar","curso do bipolar i","episodio depressivo do bipolar i","bipolar i episodio atual depressivo","bipolar i atual depressivo","bipolar i episodio depressivo","nao e comorbidade","bipolar i"]},
+padroes:["nao comorbidade","mesmo transtorno","parte d"],
+alts:[{n:"Comorbidade: bipolar I + transtorno depressivo maior",s:["comorbidade","tdm","transtorno depressivo maior","depressao maior","bipolar i tdm"],combo:[["bip1"],["tdm"]]},"esqzBip","ciclotimia"],
+esp:[[["episodio depressivo","episodio depressivo maior","edm","depressao"],"O episódio está certo. Ele faz parte de qual transtorno, ou seria comorbidade?"]],
+pistas:["O diagnóstico de transtorno depressivo maior exige ausência de qual tipo de episódio?","No bipolar I, episódios depressivos maiores podem fazer parte do próprio curso."],
+decisivo:"Há história de mania. O transtorno depressivo maior exige ausência de mania ou hipomania, então o episódio atual integra o curso do bipolar I.",
+diferencial:"Registrar TDM em comorbidade contraria a exclusão do próprio TDM. Não há psicose fora dos episódios para pensar em esquizoafetivo.",
+confirmar:"Risco suicida, exclusões clínicas e por substâncias no episódio atual."},
+
+{id:"com-05",tema:"comorbidade",tipo:"vinheta",alvo:"comorbidade",
+texto:"Igor, 29 anos, tem TOC desde a adolescência, com obsessões de contaminação e lavagens. No último ano passou a ter certeza absoluta de que tocar em maçanetas vai contaminá-lo de forma fatal, e nenhuma evidência o convence do contrário. Não há alucinações, desorganização nem outros delírios, e a convicção fica restrita ao tema das obsessões.",
+pergunta:"Qual é a formulação mais adequada?",
+resp:"tocInsight",alts:[{n:"Comorbidade: TOC + transtorno delirante",s:["toc delirante","toc transtorno delirante","comorbidade toc delirante"],combo:[["toc"],["delirante"]]},"esquizofrenia","delirante"],
+esp:[[["toc","transtorno obsessivo compulsivo"],"O transtorno está certo. Que especificador descreve a convicção atual?"]],
+pistas:["A convicção nova está ligada a quê na história dele?","O grau de reconhecimento de que a crença pode estar errada qualifica a apresentação do TOC."],
+quadro:"Convicção absoluta de contaminação fatal, restrita ao tema das obsessões, com lavagens.",
+historia:"TOC desde a adolescência, com o mesmo tema; perda progressiva do insight.",
+hipotese:"TOC com insight ausente/crenças delirantes (especificador).",
+decisivo:"A convicção aparece dentro do tema do TOC, com história de intrusões e rituais.",
+diferencial:"Somar um transtorno delirante duplicaria a explicação: o grau de insight é um especificador do próprio TOC.",
+confirmar:"Ausência de outros sintomas psicóticos ao longo do tempo e impacto funcional."},
+
+{id:"com-06",tema:"comorbidade",tipo:"diferencial",alvo:"comorbidade",
+texto:"Bruno, 35 anos, chega dizendo que acha que tem TDAH. Há 2 meses não consegue se concentrar no trabalho, esquece prazos e perde objetos. No mesmo período ficou triste quase todos os dias, perdeu o prazer, dorme mal e se sente culpado. Segundo ele e os pais, na infância e na adolescência era organizado e ia bem em casa e na escola.",
+pergunta:"Qual hipótese explica melhor a desatenção?",
+resp:{n:"Sintoma do episódio depressivo maior",s:["episodio depressivo maior","depressivo maior","edm","tdm","depressao","depressao maior","transtorno depressivo maior","episodio depressivo","sintoma da depressao","sintoma do episodio depressivo"]},
+padroes:["nao (e )?tdah"],
+alts:["tdah",{n:"Comorbidade: TDAH + depressão",s:["tdah depressao","depressao tdah","tdah tdm","tdm tdah"],combo:[["tdah"],["tdm","edm"]]},"tag"],
+esp:[ESP_COMORB],
+pistas:["Compare com a linha de base: a desatenção existia antes?","Ela começou junto com o humor deprimido, e a infância era sem dificuldades."],
+quadro:"Desatenção, esquecimento, humor deprimido, anedonia, sono ruim e culpa há 2 meses.",
+historia:"Infância e adolescência organizadas, com bom desempenho em casa e na escola.",
+hipotese:"Episódio depressivo maior; a dificuldade de concentração é um dos seus sintomas.",
+decisivo:"A desatenção começou junto com o episódio depressivo, sem história na infância.",
+diferencial:"O TDAH exige vários sintomas antes dos 12 anos, em dois ou mais contextos. Sem essa história, nem TDAH isolado nem comorbidade se sustentam.",
+confirmar:"Ideação suicida, substâncias e condições médicas, além de reavaliar a atenção após a remissão do humor."},
+
+{id:"com-07",tema:"comorbidade",tipo:"vinheta",alvo:"info",
+texto:"Fábio, 23 anos, é trazido em pleno episódio depressivo maior, que começou há 4 semanas. Ele ouve vozes acusatórias e está convicto de que está sendo punido. A família não sabe dizer se as vozes começaram antes, junto ou depois do humor deprimido.",
+pergunta:"Que informação da cronologia decide entre transtorno esquizoafetivo e transtorno depressivo maior com características psicóticas?",
+resp:{n:"Se houve delírios ou alucinações por pelo menos 2 semanas sem episódio de humor",s:["psicose fora do episodio","psicose fora dos episodios de humor","delirios fora do episodio","alucinacoes fora do episodio","psicose sem episodio de humor","psicose independente do humor"]},
+padroes:["fora","sem (episodio|humor|alteracao)","(ii|duas) semanas","independent","isolad","(quando|inicio).*(voz|vozes|psicose|delir|alucina)","(voz|vozes|psicose|delir|alucina).*(comec|inicio|antes)"],
+alts:[{n:"Conteúdo dos delírios (combina ou não com o humor)",s:["conteudo dos delirios","conteudo","congruencia","congruente com humor","congruente"]},{n:"Número de vozes ouvidas",s:["numero de vozes","quantas vozes"]},{n:"História familiar de esquizofrenia",s:["historia familiar","familia","historia familiar de esquizofrenia"]}],
+pistas:["A pergunta prática é se os delírios ou alucinações aparecem também em outro momento.","Procure um período de pelo menos 2 semanas de psicose sem episódio maior de humor."],
+quadro:"Episódio depressivo maior há 4 semanas, com vozes acusatórias e delírio de punição.",
+historia:"Início das vozes desconhecido em relação ao humor.",
+hipotese:"Ainda indefinida: depende da cronologia da psicose.",
+decisivo:"Se houve pelo menos 2 semanas de delírios ou alucinações sem episódio de humor (e o humor ocupa a maior parte do curso), investigar esquizoafetivo. Se a psicose aparece só dentro do episódio, é transtorno depressivo maior com características psicóticas.",
+diferencial:"O conteúdo do delírio ajuda a descrever o quadro, mas não separa os dois diagnósticos. A cronologia é que decide.",
+confirmar:"Risco suicida (vozes acusatórias), substâncias, condições médicas e quanto do curso total foi ocupado por episódios de humor."}
+];
+
+/* ============================================================
+   NORMALIZAÇÃO E CORREÇÃO DAS RESPOSTAS
+   ============================================================ */
+const FILL=new Set(["o","a","os","as","e","com","mais","um","uma"]);
+const LEAD=new Set(["transtorno","transtornos","de","do","da","dos","das","episodio","sindrome","sinal","hipotese","diagnostico","acho","que","seria","provavelmente","resposta","eh","pode","ser"]);
+function tok(s){
+  s=String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  s=s.replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2").replace(/[^a-z0-9]+/g," ").trim();
+  let t=s?s.split(" "):[];
+  t=t.map(w=>w==="1"?"i":(w==="2"||w==="dois")?"ii":w).filter(w=>w!=="tipo");
+  t=t.map((w,i)=>(w==="um"&&i>0&&["bipolar","tb","tab","thb"].includes(t[i-1]))?"i":w);
+  t=t.filter(w=>!FILL.has(w));
+  while(t.length>1&&LEAD.has(t[0]))t.shift();
+  return t;
+}
+function eqT(a,b){return a.length===b.length&&a.every((w,i)=>w===b[i]);}
+function contem(inp,s){
+  if(!s.length||s.length>inp.length)return false;
+  for(let i=0;i<=inp.length-s.length;i++){let ok=true;for(let j=0;j<s.length;j++)if(inp[i+j]!==s[j]){ok=false;break;}if(ok)return true;}
+  return false;
+}
+function lev(a,b){
+  const m=a.length,n=b.length;let p=Array(n+1).fill(0).map((_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}
+  return p[n];
+}
+function temRomano(t){return t.includes("i")||t.includes("ii");}
+function conceito(x){
+  if(typeof x==="string"){const c=C[x];return{n:c[0],s:c[1]};}
+  return x;
+}
+function nomeDe(x){return conceito(x).n;}
+function opcoes(q){return [q.resp].concat(q.alts);} // índice 0 = correta
+function candidatos(q){
+  const lista=[];
+  const mk=(tipo,x,extra)=>{
+    const c=conceito(x);
+    const syns=(c.s||[]).concat(extra||[]).map(tok).filter(t=>t.length);
+    const combo=c.combo?c.combo.map(g=>g.flatMap(k=>C[k][1].map(tok))):null;
+    return {tipo,syns,combo,padroes:null,nome:c.n};
+  };
+  const certo=mk("certo",q.resp,q.aceitas);
+  if(q.padroes)certo.padroes=q.padroes.map(p=>new RegExp(p));
+  lista.push(certo);
+  q.alts.forEach(a=>lista.push(mk("errado",a)));
+  (q.esp||[]).forEach(e=>lista.push({tipo:"esp",syns:e[0].map(tok),combo:null,padroes:null,msg:e[1]}));
+  return lista;
+}
+function avaliar(q,texto){
+  const inp=tok(texto);
+  if(!inp.length)return{tipo:"vazio",msg:"Digite uma hipótese antes de responder."};
+  const joined=inp.join(" ");
+  const cands=candidatos(q);
+  let melhor=0,lista=[];
+  for(const c of cands){
+    let sc=0;
+    for(const s of c.syns){if(eqT(inp,s))sc=Math.max(sc,1000+s.length);else if(contem(inp,s))sc=Math.max(sc,s.length);}
+    if(c.combo&&c.combo.every(g=>g.some(s=>contem(inp,s))))sc=Math.max(sc,500);
+    if(c.padroes&&c.padroes.some(r=>r.test(joined)))sc=Math.max(sc,600);
+    if(sc>melhor){melhor=sc;lista=[c];}else if(sc>0&&sc===melhor)lista.push(c);
+  }
+  if(melhor>0){
+    const esp=lista.find(c=>c.tipo==="esp");
+    if(esp)return{tipo:"esp",msg:esp.msg};
+    const tipos=new Set(lista.map(c=>c.tipo));
+    if(tipos.size===1)return{tipo:lista[0].tipo,nome:lista[0].nome};
+    return{tipo:"empate",msg:"Sua resposta menciona mais de uma hipótese. Escreva só a hipótese principal."};
+  }
+  // tolerância a pequenos erros de digitação
+  let fb=null;
+  if(!temRomano(inp)){
+    for(const c of cands){
+      if(c.tipo==="esp")continue;
+      for(const s of c.syns){
+        if(temRomano(s))continue;
+        const b=s.join(" ");if(b.length<6)continue;
+        const lim=b.length>=12?2:1;const d=lev(joined,b);
+        if(d<=lim&&(!fb||d<fb.d))fb={d,c};
+      }
+    }
+  }
+  if(fb)return{tipo:fb.c.tipo,nome:fb.c.nome,aproximada:true};
+  return{tipo:"errado",naoReconhecida:true};
+}
+
+/* ============================================================
+   ARMAZENAMENTO
+   ============================================================ */
+const CHAVE="qualEhAHipotese.v1";
+const IDS=new Set(BANCO.map(q=>q.id));
+const QMAP=Object.fromEntries(BANCO.map(q=>[q.id,q]));
+let DB={versao:1,progresso:{},marcados:[],rodada:null};
+let podeSalvar=true;
+
+function testarArmazenamento(){
+  try{const k="__teste_qh";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}
+}
+function salvar(){
+  try{localStorage.setItem(CHAVE,JSON.stringify(DB));if(!podeSalvar){podeSalvar=true;banner();}}
+  catch(e){if(podeSalvar){podeSalvar=false;banner();}}
+}
+function carregar(){
+  podeSalvar=testarArmazenamento();
+  if(!podeSalvar)return;
+  try{
+    const raw=localStorage.getItem(CHAVE);
+    if(raw){const v=validar(JSON.parse(raw));if(v.ok)DB=v.dados;}
+  }catch(e){}
+}
+function inteiro(x){return Number.isInteger(x)&&x>=0&&x<1e7;}
+function validar(d){
+  if(!d||typeof d!=="object"||Array.isArray(d))return{ok:false,erro:"O arquivo não contém um objeto de progresso."};
+  if(d.app!==undefined&&d.app!=="qual-e-a-hipotese")return{ok:false,erro:"O arquivo não é do jogo “Qual é a hipótese?”."};
+  if(d.versao!==1)return{ok:false,erro:"Versão do arquivo não reconhecida."};
+  if(!d.progresso||typeof d.progresso!=="object"||Array.isArray(d.progresso))return{ok:false,erro:"O campo de progresso está ausente ou inválido."};
+  if(!Array.isArray(d.marcados))return{ok:false,erro:"A lista de casos marcados está ausente ou inválida."};
+  const progresso={};let ignorados=0;
+  for(const [id,p] of Object.entries(d.progresso)){
+    if(!IDS.has(id)){ignorados++;continue;}
+    if(!p||typeof p!=="object"||!inteiro(p.s)||!inteiro(p.a)||!inteiro(p.e))return{ok:false,erro:"Contagens inválidas no caso "+id+"."};
+    if(p.ultimo!==null&&!["s","a","e"].includes(p.ultimo))return{ok:false,erro:"Resultado inválido no caso "+id+"."};
+    progresso[id]={s:p.s,a:p.a,e:p.e,ultimo:p.ultimo,t:typeof p.t==="number"?p.t:0};
+  }
+  const marcados=[...new Set(d.marcados.filter(x=>typeof x==="string"&&IDS.has(x)))];
+  ignorados+=d.marcados.length-marcados.length;
+  let rodada=null;
+  const r=d.rodada;
+  if(r&&typeof r==="object"&&Array.isArray(r.fila)&&r.fila.length&&r.fila.every(x=>IDS.has(x))&&inteiro(r.pos)&&r.pos<=r.fila.length&&r.casos&&typeof r.casos==="object"){
+    const casos={};let okc=true;
+    for(const [id,e] of Object.entries(r.casos)){
+      if(!IDS.has(id)||!e||typeof e!=="object"||!inteiro(e.pistas)||e.pistas>2||typeof e.alt!=="boolean"||typeof e.revelado!=="boolean"||!Array.isArray(e.ordem)||e.ordem.length!==4){okc=false;break;}
+      const ord=[...e.ordem].sort().join();if(ord!=="0,1,2,3"){okc=false;break;}
+      casos[id]={pistas:e.pistas,alt:e.alt,ordem:e.ordem,revelado:e.revelado,
+        resp:typeof e.resp==="string"?e.resp.slice(0,300):null,
+        status:["s","a","e"].includes(e.status)?e.status:null,
+        escolha:Number.isInteger(e.escolha)&&e.escolha>=0&&e.escolha<4?e.escolha:null,
+        aviso:typeof e.aviso==="string"?e.aviso.slice(0,300):null,
+        aproximada:!!e.aproximada,
+        marcadoAgora:false};
+      if(casos[id].revelado&&!casos[id].status){okc=false;break;}
+    }
+    if(okc)rodada={modo:String(r.modo||"jogar").slice(0,30),titulo:String(r.titulo||"Rodada").slice(0,80),fila:r.fila,pos:r.pos,casos,fim:!!r.fim};
+  }
+  return{ok:true,dados:{versao:1,progresso,marcados,rodada},ignorados};
+}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+const app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function embaralhar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function focar(sel){requestAnimationFrame(()=>{const el=sel?app.querySelector(sel):null;(el||app).focus({preventScroll:false});});}
+function banner(){
+  const b=document.getElementById("banner");
+  b.innerHTML=podeSalvar?"":'<div class="banner">Este navegador bloqueou a gravação automática. Você pode continuar jogando normalmente, mas o progresso só vale nesta sessão. Para guardar, use <b>Salvar ou transferir progresso → Exportar</b> antes de fechar a página.</div>';
+}
+const ROTULO={s:"Correto",a:"Com ajuda",e:"Tente revisar"};
+const ICONE={s:"✓",a:"◐",e:"✗"};
+
+/* ============================================================
+   TELAS
+   ============================================================ */
+function telaInicio(){
+  const r=DB.rodada;
+  const ativa=r&&!r.fim&&r.pos<r.fila.length;
+  const nRev=idsRevisao().length, nMarc=DB.marcados.length;
+  app.innerHTML=`
+  <div class="card">
+    <h2>Revisão de Psicopatologia I</h2>
+    <p class="muted">Leia o caso, pense no quadro atual e na história e escreva a hipótese que os dados sustentam. ${BANCO.length} casos fictícios em 8 temas.</p>
+    <div class="stack menu">
+      ${ativa?`<button class="pri" data-a="continuar">Continuar rodada<span class="sub">${esc(r.titulo)}: caso ${r.pos+1} de ${r.fila.length}</span></button>`:""}
+      <button class="${ativa?"":"pri"}" data-a="jogar">Jogar<span class="sub">10 casos mistos, sem repetição</span></button>
+      <button data-a="temas">Estudar por tema<span class="sub">Escolha os temas antes de começar</span></button>
+      <button data-a="revisar">Revisar erros<span class="sub">${nRev?nRev+" caso(s) com erro ou acertado(s) com ajuda":"Nenhum caso para revisar ainda"}</span></button>
+      <button data-a="marcados">Casos marcados<span class="sub">${nMarc?nMarc+" caso(s) salvo(s)":"Nenhum caso marcado ainda"}</span></button>
+      <button data-a="progresso">Meu progresso<span class="sub">Resultados por tema</span></button>
+      <button data-a="dados">Salvar ou transferir progresso<span class="sub">Exportar, importar ou apagar</span></button>
+    </div>
+  </div>`;
+  focar("button");
+}
+function idsRevisao(){
+  const e=[],a=[];
+  for(const [id,p] of Object.entries(DB.progresso)){if(p.ultimo==="e")e.push(id);else if(p.ultimo==="a")a.push(id);}
+  return embaralhar(e).concat(embaralhar(a));
+}
+function iniciarRodada(modo,ids,titulo){
+  if(DB.rodada&&!DB.rodada.fim&&DB.rodada.pos<DB.rodada.fila.length){
+    confirmar("Começar uma nova rodada? A rodada em andamento será substituída.","Começar nova",()=>criarRodada(modo,ids,titulo));
+  }else criarRodada(modo,ids,titulo);
+}
+function criarRodada(modo,ids,titulo){
+  const casos={};
+  ids.forEach(id=>{casos[id]={pistas:0,alt:false,ordem:embaralhar([0,1,2,3]),revelado:false,resp:null,status:null,escolha:null,aviso:null,aproximada:false};});
+  DB.rodada={modo,titulo,fila:ids,pos:0,casos,fim:false};
+  salvar();telaCaso();
+}
+function telaTemas(){
+  const cont={};BANCO.forEach(q=>cont[q.tema]=(cont[q.tema]||0)+1);
+  app.innerHTML=`<div class="card">
+    <h2>Estudar por tema</h2>
+    <p class="muted">Marque um ou mais temas.</p>
+    <form id="fTemas" class="stack">
+      ${Object.entries(TEMAS).map(([k,v])=>`<label class="chk"><input type="checkbox" name="t" value="${k}"> <span>${esc(v)}</span><span class="cnt">${cont[k]} casos</span></label>`).join("")}
+      <fieldset style="border:0;padding:0;margin:6px 0 0">
+        <legend class="small muted" style="margin-bottom:6px">Tamanho da rodada</legend>
+        <div class="row">
+          <label class="chk" style="flex:1"><input type="radio" name="q" value="10" checked> 10 casos</label>
+          <label class="chk" style="flex:1"><input type="radio" name="q" value="todos"> Todos dos temas</label>
+        </div>
+      </fieldset>
+      <p id="tAviso" class="aviso" hidden></p>
+      <button class="pri" type="submit">Começar</button>
+    </form></div>`;
+  const f=app.querySelector("#fTemas");
+  f.addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const sel=[...f.querySelectorAll('input[name=t]:checked')].map(i=>i.value);
+    if(!sel.length){const a=f.querySelector("#tAviso");a.hidden=false;a.textContent="Escolha pelo menos um tema.";return;}
+    let ids=embaralhar(BANCO.filter(q=>sel.includes(q.tema)).map(q=>q.id));
+    if(f.querySelector('input[name=q]:checked').value==="10")ids=ids.slice(0,10);
+    iniciarRodada("tema",ids,sel.length===1?TEMAS[sel[0]]:"Temas escolhidos");
+  });
+  focar("input");
+}
+function telaVazia(titulo,msg){
+  app.innerHTML=`<div class="card"><h2>${esc(titulo)}</h2><p>${esc(msg)}</p><div class="row"><button class="pri" data-a="jogar">Jogar 10 casos</button><button data-a="inicio">Início</button></div></div>`;
+  focar("button");
+}
+
+function telaCaso(){
+  const r=DB.rodada;
+  if(!r){telaInicio();return;}
+  if(r.fim||r.pos>=r.fila.length){telaResumo();return;}
+  const id=r.fila[r.pos],q=QMAP[id],est=r.casos[id];
+  const ops=opcoes(q);
+  const marcado=DB.marcados.includes(id);
+  const rev=est.revelado;
+  let h=`<div class="card" aria-labelledby="tCaso">
+    <div class="meta"><span>${esc(r.titulo)} · caso ${r.pos+1} de ${r.fila.length}</span><span class="tag">${TIPOS[q.tipo]}</span></div>
+    <h2 id="tCaso" class="sr">Caso ${r.pos+1}</h2>
+    <p class="caso">${esc(q.texto)}</p>
+    <div class="alvo"><b>O que identificar: ${ALVOS[q.alvo]}</b>${esc(q.pergunta)}</div>
+    <form class="resp" id="fResp" autocomplete="off">
+      <label for="inp" class="sr">Sua hipótese</label>
+      <input id="inp" name="r" type="text" placeholder="Digite sua hipótese" ${rev?"disabled":""} value="${rev&&est.resp?esc(est.resp):""}" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+      <button class="pri" type="submit" ${rev?"disabled":""}>Responder</button>
+    </form>
+    ${est.aviso&&!rev?`<p class="aviso" role="status">${esc(est.aviso)}</p>`:""}
+    ${est.pistas?`<ul class="pistas" aria-label="Pistas">${q.pistas.slice(0,est.pistas).map((p,i)=>`<li><b>Pista ${i+1}:</b> ${esc(p)}</li>`).join("")}</ul>`:""}
+    ${est.alt?`<div class="alts" role="group" aria-label="Alternativas">${est.ordem.map((oi,k)=>{
+        const cls=rev?(oi===0?"certa":(est.escolha===oi?"escolhida":"")):"";
+        const marca=rev?(oi===0?" — resposta esperada":(est.escolha===oi?" — sua escolha":"")):"";
+        return `<button type="button" data-alt="${oi}" class="${cls}" ${rev?"disabled":""}><span class="n">${k+1}.</span> ${esc(nomeDe(ops[oi]))}${marca}</button>`;}).join("")}</div>`:""}
+    ${!rev?`<div class="row tools">
+      <button type="button" data-a="pista" ${est.pistas>=q.pistas.length?"disabled":""}>${est.pistas>=q.pistas.length?"Sem mais pistas":`Ver uma pista (${est.pistas}/${q.pistas.length})`}</button>
+      <button type="button" data-a="alts" ${est.alt?"disabled":""}>Mostrar alternativas</button>
+      <button type="button" data-a="naosei">Não sei, mostrar resposta</button>
+    </div>`:""}
+    <div class="row tools"><button type="button" data-a="marcar" aria-pressed="${marcado}">${marcado?"★ Marcado para rever":"☆ Marcar para rever"}</button></div>
+    <div id="fbArea" aria-live="polite">${rev?feedbackHTML(q,est):""}</div>
+    ${rev?`<div class="row next"><button class="pri" data-a="proximo" id="btnProx">${r.pos+1<r.fila.length?"Próximo caso":"Ver resultado da rodada"}</button></div>`:""}
+    <p class="kbd">Teclado: <kbd>Enter</kbd> responde · <kbd>P</kbd> pista · <kbd>A</kbd> alternativas · <kbd>1</kbd>–<kbd>4</kbd> escolhe · <kbd>M</kbd> marca · <kbd>N</kbd> próximo</p>
+  </div>`;
+  app.innerHTML=h;
+  app.querySelector("#fResp").addEventListener("submit",ev=>{ev.preventDefault();responder(app.querySelector("#inp").value,null);});
+  if(rev)focar("#btnProx");else focar("#inp");
+}
+function feedbackHTML(q,est){
+  const st=est.status;
+  let d=`<div class="fb ${st}"><div class="status">${ICONE[st]} ${ROTULO[st]}</div><dl>`;
+  if(est.resp)d+=`<dt>Sua resposta</dt><dd>${esc(est.resp)}${est.aproximada&&st!=="e"?" <span class=\"small muted\">(aceita com pequena variação de grafia)</span>":""}</dd>`;
+  d+=`<dt>${q.alvo==="info"?"Resposta esperada":"Hipótese correta"}</dt><dd><b>${esc(nomeDe(q.resp))}</b></dd>`;
+  if(q.quadro){
+    d+=`<dt>Quadro atual</dt><dd>${esc(q.quadro)}</dd><dt>História</dt><dd>${esc(q.historia)}</dd><dt>Hipótese</dt><dd>${esc(q.hipotese||nomeDe(q.resp))}</dd>`;
+  }
+  d+=`<dt>Dado decisivo</dt><dd>${esc(q.decisivo)}</dd><dt>Por que o diferencial mais parecido encaixa menos</dt><dd>${esc(q.diferencial)}</dd>`;
+  if(q.confirmar)d+=`<dt>O que ainda precisa ser confirmado</dt><dd>${esc(q.confirmar)}</dd>`;
+  d+=`<dt>Tema</dt><dd>${esc(TEMAS[q.tema])}</dd></dl></div>`;
+  return d;
+}
+function casoAtual(){const r=DB.rodada;if(!r||r.fim||r.pos>=r.fila.length)return null;const id=r.fila[r.pos];return{id,q:QMAP[id],est:r.casos[id]};}
+function responder(texto,altIdx){
+  const c=casoAtual();if(!c||c.est.revelado)return;
+  const {id,q,est}=c;
+  let res;
+  if(altIdx!==null){res={tipo:altIdx===0?"certo":"errado"};est.escolha=altIdx;est.resp=nomeDe(opcoes(q)[altIdx]);}
+  else{
+    res=avaliar(q,texto);
+    if(res.tipo==="vazio"||res.tipo==="esp"||res.tipo==="empate"){est.aviso=res.msg;salvar();telaCaso();return;}
+    est.resp=String(texto).trim().slice(0,300);est.aproximada=!!res.aproximada;
+    if(est.alt){const ix=opcoes(q).findIndex(o=>nomeDe(o)===res.nome);if(ix>=0)est.escolha=ix;}
+  }
+  const ajudou=est.pistas>0||est.alt;
+  const st=res.tipo==="certo"?(ajudou?"a":"s"):"e";
+  registrar(id,est,st);
+}
+function registrar(id,est,st){
+  est.revelado=true;est.status=st;est.aviso=null;
+  const p=DB.progresso[id]||{s:0,a:0,e:0,ultimo:null,t:0};
+  p[st]++;p.ultimo=st;p.t=Date.now();DB.progresso[id]=p;
+  salvar();telaCaso();
+}
+function acaoPista(){const c=casoAtual();if(!c||c.est.revelado)return;if(c.est.pistas<c.q.pistas.length){c.est.pistas++;c.est.aviso=null;salvar();telaCaso();const l=app.querySelectorAll(".pistas li");if(l.length)l[l.length-1].setAttribute("tabindex","-1");}}
+function acaoAlts(){const c=casoAtual();if(!c||c.est.revelado||c.est.alt)return;c.est.alt=true;salvar();telaCaso();focar(".alts button");}
+function acaoNaoSei(){const c=casoAtual();if(!c||c.est.revelado)return;c.est.resp=null;registrar(c.id,c.est,"e");}
+function acaoMarcar(){
+  const c=casoAtual();if(!c)return;
+  const i=DB.marcados.indexOf(c.id);if(i>=0)DB.marcados.splice(i,1);else DB.marcados.push(c.id);
+  salvar();telaCaso();focar('[data-a="marcar"]');
+}
+function acaoProximo(){const r=DB.rodada;if(!r)return;const c=casoAtual();if(!c||!c.est.revelado)return;r.pos++;if(r.pos>=r.fila.length)r.fim=true;salvar();telaCaso();window.scrollTo(0,0);}
+function telaResumo(){
+  const r=DB.rodada;const cont={s:0,a:0,e:0};
+  r.fila.forEach(id=>{const s=r.casos[id]&&r.casos[id].status;if(s)cont[s]++;});
+  app.innerHTML=`<div class="card"><h2>Rodada concluída</h2><p class="muted">${esc(r.titulo)} · ${r.fila.length} casos</p>
+  <div class="sum"><div class="fb s"><b>${cont.s}</b>Correto</div><div class="fb a"><b>${cont.a}</b>Com ajuda</div><div class="fb e"><b>${cont.e}</b>Tente revisar</div></div>
+  <div class="stack">${cont.e+cont.a?`<button class="pri" data-a="revisar">Revisar erros e acertos com ajuda</button>`:""}
+  <button class="${cont.e+cont.a?"":"pri"}" data-a="jogar">Nova rodada</button><button data-a="progresso">Meu progresso</button><button data-a="inicio">Início</button></div></div>`;
+  focar("button");
+}
+function telaProgresso(){
+  const linhas=Object.entries(TEMAS).map(([k,v])=>{
+    const qs=BANCO.filter(q=>q.tema===k);let vis=0,s=0,a=0,e=0;
+    qs.forEach(q=>{const p=DB.progresso[q.id];if(p&&(p.s+p.a+p.e)>0){vis++;s+=p.s;a+=p.a;e+=p.e;}});
+    return{v,total:qs.length,vis,s,a,e};
+  });
+  const T=linhas.reduce((t,l)=>({total:t.total+l.total,vis:t.vis+l.vis,s:t.s+l.s,a:t.a+l.a,e:t.e+l.e}),{total:0,vis:0,s:0,a:0,e:0});
+  app.innerHTML=`<div class="card"><h2>Meu progresso</h2>
+  <p class="muted small">“Vistos” conta apenas casos com pelo menos uma tentativa. As outras colunas somam todas as tentativas.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Tema</th><th scope="col">Vistos</th><th scope="col">✓ Sem ajuda</th><th scope="col">◐ Com ajuda</th><th scope="col">✗ Erros</th></tr></thead>
+  <tbody>${linhas.map(l=>`<tr><td>${esc(l.v)}</td><td>${l.vis}/${l.total}</td><td>${l.s}</td><td>${l.a}</td><td>${l.e}</td></tr>`).join("")}</tbody>
+  <tfoot><tr><td>Total</td><td>${T.vis}/${T.total}</td><td>${T.s}</td><td>${T.a}</td><td>${T.e}</td></tr></tfoot></table></div>
+  <p class="small muted" style="margin-top:12px">Casos marcados: ${DB.marcados.length} · Para revisar: ${idsRevisao().length}</p>
+  <div class="row"><button data-a="revisar">Revisar erros</button><button data-a="inicio">Início</button></div></div>`;
+  focar("h2");app.querySelector("h2").setAttribute("tabindex","-1");
+}
+function telaDados(msg){
+  app.innerHTML=`<div class="card"><h2>Salvar ou transferir progresso</h2>
+  <p class="muted">O progresso fica só neste navegador e neste aparelho. Para levar para outro aparelho ou guardar uma cópia, exporte o arquivo e importe no outro lugar. Nenhum dado pessoal é coletado.</p>
+  ${msg?`<p class="aviso" role="status">${esc(msg)}</p>`:""}
+  <h3>Exportar</h3>
+  <div class="row"><button class="pri" data-a="exportar">Baixar arquivo JSON</button><button data-a="mostrarJson">Mostrar JSON para copiar</button></div>
+  <div id="jsonArea"></div>
+  <h3>Importar</h3>
+  <p class="small muted">O arquivo é conferido antes de qualquer alteração. Você confirma antes de substituir.</p>
+  <div class="row"><label class="btn" for="arq" style="display:flex;align-items:center;justify-content:center;flex:1 1 180px">Escolher arquivo JSON</label><input id="arq" type="file" accept="application/json,.json" class="sr"><button data-a="colarJson">Colar JSON</button></div>
+  <div id="colarArea"></div>
+  <h3>Apagar</h3>
+  <div class="row"><button data-a="apagar">Apagar todo o progresso</button></div>
+  <div class="row" style="margin-top:16px"><button data-a="inicio">Início</button></div></div>`;
+  app.querySelector("#arq").addEventListener("change",ev=>{
+    const f=ev.target.files&&ev.target.files[0];if(!f)return;
+    if(f.size>2e6){telaDados("Arquivo grande demais para ser um progresso deste jogo.");return;}
+    const rd=new FileReader();rd.onload=()=>importarTexto(String(rd.result));rd.onerror=()=>telaDados("Não foi possível ler o arquivo.");rd.readAsText(f);
+  });
+  focar("h2");app.querySelector("h2").setAttribute("tabindex","-1");
+}
+function jsonExport(){return JSON.stringify({app:"qual-e-a-hipotese",versao:1,exportadoEm:new Date().toISOString(),progresso:DB.progresso,marcados:DB.marcados,rodada:DB.rodada},null,2);}
+function exportar(){
+  try{
+    const blob=new Blob([jsonExport()],{type:"application/json"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");
+    a.href=url;a.download="qual-e-a-hipotese-progresso-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    telaDados("Arquivo gerado. Se o download não começar, use “Mostrar JSON para copiar”.");
+  }catch(e){mostrarJson();}
+}
+function mostrarJson(){
+  const ar=app.querySelector("#jsonArea");if(!ar)return;
+  ar.innerHTML=`<label class="small muted" for="tj">Copie o texto abaixo e guarde num arquivo ou numa nota.</label><textarea id="tj" readonly>${esc(jsonExport())}</textarea>`;
+  const t=ar.querySelector("textarea");t.focus();t.select();
+}
+function colarJson(){
+  const ar=app.querySelector("#colarArea");if(!ar)return;
+  ar.innerHTML=`<label class="small muted" for="tc">Cole aqui o JSON exportado.</label><textarea id="tc"></textarea><div class="row"><button class="pri" data-a="importarColado">Conferir e importar</button></div>`;
+  ar.querySelector("textarea").focus();
+}
+function importarTexto(txt){
+  let d;try{d=JSON.parse(txt);}catch(e){telaDados("Arquivo inválido: o conteúdo não é um JSON legível. Nada foi alterado.");return;}
+  if(d&&d.app!=="qual-e-a-hipotese"){telaDados("Arquivo inválido: ele não foi exportado por este jogo. Nada foi alterado.");return;}
+  const v=validar(d);
+  if(!v.ok){telaDados("Arquivo inválido: "+v.erro+" Nada foi alterado.");return;}
+  const nVis=Object.values(v.dados.progresso).filter(p=>p.s+p.a+p.e>0).length;
+  const extra=v.ignorados?` ${v.ignorados} item(ns) com ID desconhecido serão ignorados.`:"";
+  confirmar(`Substituir o progresso atual pelo do arquivo? Ele tem ${nVis} caso(s) respondido(s), ${v.dados.marcados.length} marcado(s)${v.dados.rodada&&!v.dados.rodada.fim?" e uma rodada em andamento":""}.${extra}`,"Substituir",()=>{
+    DB=v.dados;salvar();telaDados("Progresso importado.");
+  });
+}
+function confirmar(msg,rotulo,fn){
+  const m=document.getElementById("modal");
+  const ant=document.activeElement;
+  m.innerHTML=`<div class="overlay"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Confirmar</h2><p>${esc(msg)}</p><div class="row"><button id="mNao">Cancelar</button><button class="pri" id="mSim">${esc(rotulo)}</button></div></div></div>`;
+  const fechar=()=>{m.innerHTML="";document.removeEventListener("keydown",tecla,true);if(ant&&ant.focus&&document.body.contains(ant))ant.focus();};
+  const tecla=ev=>{if(ev.key==="Escape"){ev.preventDefault();fechar();}
+    if(ev.key==="Tab"){const b=[m.querySelector("#mNao"),m.querySelector("#mSim")];const i=b.indexOf(document.activeElement);ev.preventDefault();b[(i+(ev.shiftKey?1:1))%2].focus();}
+    ev.stopPropagation();};
+  document.addEventListener("keydown",tecla,true);
+  m.querySelector("#mNao").onclick=fechar;
+  m.querySelector("#mSim").onclick=()=>{fechar();fn();};
+  m.querySelector("#mNao").focus();
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+const ACOES={
+  inicio:telaInicio,continuar:telaCaso,
+  jogar:()=>iniciarRodada("jogar",embaralhar(BANCO.map(q=>q.id)).slice(0,10),"Rodada mista"),
+  temas:telaTemas,
+  revisar:()=>{const ids=idsRevisao().slice(0,10);if(!ids.length)return telaVazia("Revisar erros","Ainda não há casos errados ou acertados com ajuda. Jogue uma rodada primeiro.");iniciarRodada("revisao",ids,"Revisão de erros");},
+  marcados:()=>{const ids=embaralhar(DB.marcados);if(!ids.length)return telaVazia("Casos marcados","Você ainda não marcou nenhum caso. Use “Marcar para rever” durante o jogo.");iniciarRodada("marcados",ids,"Casos marcados");},
+  progresso:telaProgresso,dados:()=>telaDados(),
+  pista:acaoPista,alts:acaoAlts,naosei:acaoNaoSei,marcar:acaoMarcar,proximo:acaoProximo,
+  exportar:exportar,mostrarJson:mostrarJson,colarJson:colarJson,
+  importarColado:()=>{const t=app.querySelector("#tc");if(t)importarTexto(t.value);},
+  apagar:()=>confirmar("Apagar todo o progresso, os casos marcados e a rodada em andamento? Não dá para desfazer. Se quiser guardar uma cópia, exporte antes.","Apagar",()=>{DB={versao:1,progresso:{},marcados:[],rodada:null};salvar();telaDados("Progresso apagado.");})
+};
+app.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.alt!==undefined){responder(null,Number(b.dataset.alt));return;}
+  const a=b.dataset.a;if(a&&ACOES[a])ACOES[a]();
+});
+document.getElementById("btnInicio").addEventListener("click",telaInicio);
+document.addEventListener("keydown",ev=>{
+  if(document.getElementById("modal").innerHTML)return;
+  const t=ev.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const c=casoAtual();if(!c||!app.querySelector("#fResp"))return;
+  const k=ev.key.toLowerCase();
+  if(k==="p"){ev.preventDefault();acaoPista();}
+  else if(k==="a"){ev.preventDefault();acaoAlts();}
+  else if(k==="m"){ev.preventDefault();acaoMarcar();}
+  else if(k==="n"&&c.est.revelado){ev.preventDefault();acaoProximo();}
+  else if(/^[1-4]$/.test(k)&&c.est.alt&&!c.est.revelado){ev.preventDefault();responder(null,c.est.ordem[Number(k)-1]);}
+});
+
+/* Início */
+carregar();banner();telaInicio();
+</script>
+</body>
+</html>
